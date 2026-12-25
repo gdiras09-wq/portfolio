@@ -6,7 +6,7 @@ GitHub: https://github.com/gdiras09-wq
 PROFILE
 Third-year Computer Engineering student at Tanauan City College, with
 expected graduation in 2027. Independently built a QR ordering system
-for a thesis project and a smart-bin monitoring dashboard for a classmate.
+for a thesis project and a cafe pickup demo for my portfolio.
 Interests include web development, embedded systems, Arduino, and IoT.
 
 EDUCATION
@@ -21,13 +21,11 @@ SmartQR Ordering | Thesis project | Sole developer
 - Technologies: JavaScript, Node.js, Express, Socket.IO, SQLite.
 - Source: https://github.com/gdiras09-wq/SmartQR-Ordering
 
-Autonomous Trash Can Companion | Built for a classmate | Sole developer
-- Independently built a dashboard for five simulated smart trash cans.
-- Includes device selection, fill levels, battery readings, trend charts,
-  event history, and interactive simulation controls.
-- Uses simulated telemetry; no live hardware connection.
-- Technologies: HTML, CSS, JavaScript, Canvas.
-- Source: https://github.com/gdiras09-wq/App
+Kape Sinta | Interactive cafe menu | Portfolio concept
+- Built a responsive menu with coffee and non-coffee filters.
+- Implemented drink options, quantity controls and live price updates.
+- Created a pickup preview with sample orders and no payment processing.
+- Technologies: HTML, CSS, JavaScript, SVG.
 
 TECHNOLOGIES
 Project experience: HTML, CSS, JavaScript, Node.js, Express, Socket.IO,

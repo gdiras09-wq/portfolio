@@ -3,6 +3,54 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  const slider = document.querySelector('.portfolio-slider');
+  const slides = slider.querySelectorAll('.showcase');
+  const controls = slider.querySelector('.slide-controls');
+  const dots = controls.querySelectorAll('[aria-pressed]');
+  let current = 0;
+  function showProject(index) {
+    const next = (index + slides.length) % slides.length;
+    if (next === current) return;
+    const refocus = document.activeElement === slides[current];
+    slider.style.setProperty('--shift', index > current ? '14px' : '-14px');
+    slides[current].hidden = true;
+    dots[current].setAttribute('aria-pressed', 'false');
+    current = next;
+    slides[current].hidden = false;
+    dots[current].setAttribute('aria-pressed', 'true');
+    if (refocus) slides[current].focus({preventScroll:true});
+  }
+  controls.hidden = false;
+  controls.firstElementChild.onclick = () => showProject(current - 1);
+  controls.lastElementChild.onclick = () => showProject(current + 1);
+  dots.forEach((dot, i) => dot.onclick = () => showProject(i));
+  slider.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showProject(current + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  const deck = slider.querySelector('.slides');
+  let start;
+  deck.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  deck.addEventListener('touchcancel', () => { start = null; });
+  deck.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) {
+      if (e.cancelable) e.preventDefault();
+      showProject(current + (dx < 0 ? 1 : -1));
+    }
+  }, {passive:false});
+  slider.querySelector('[href="#smartqr"]').addEventListener('click', () => {
+    document.querySelector('#smartqr details').open = true;
+  });
+
   /* ---------- Mobile nav ---------- */
   const toggle = document.getElementById('nav-toggle');
   const menu = document.getElementById('nav-menu');
@@ -19,6 +67,7 @@
     toggle.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
+    if (open) menu.querySelector('a').focus();
   });
 
   menu.querySelectorAll('a').forEach((a) =>
@@ -26,9 +75,81 @@
   );
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key === 'Escape' && menu.classList.contains('open')) {
+      closeMenu();
+      toggle.focus();
+    }
   });
   window.matchMedia('(max-width: 640px)').addEventListener('change', closeMenu);
+
+  const form = document.getElementById('brief');
+  const service = form.elements.namedItem('package');
+  const idea = form.elements.idea;
+  const feedback = document.getElementById('feedback');
+  const email = document.querySelector('.contact-email').href;
+  const defaultHint = idea.placeholder;
+  function updateBrief() {
+    const card = Array.from(document.querySelectorAll('#pricing [data-package]'))
+      .find(link => link.dataset.package === service.value);
+    const notes = {
+      'Booking website': 'Custom quote based on your services, schedules and calendar integrations.',
+      'Café menu': 'Custom quote based on your menu, drink options and pickup process.',
+      'Online storefront': 'Custom quote based on your catalog size and checkout needs.',
+      'Maintenance': 'From ₱500 per month. Tell me which pages or features need updates.'
+    };
+    document.getElementById('estimate').textContent = card
+      ? 'Starting estimate for this project — ' + card.closest('article').querySelector('strong').textContent
+      : notes[service.value] || 'Describe your goals and I’ll suggest a suitable option.';
+    idea.placeholder = service.value === 'Online storefront'
+      ? 'What do you sell? How many products do you have, and how should customers place orders?'
+      : defaultHint;
+    feedback.textContent = 'Review and send the draft in your email app.';
+  }
+  service.addEventListener('change', updateBrief);
+  window.addEventListener('pageshow', updateBrief);
+  if (location.hash === '#contact' && new URLSearchParams(location.search).get('demo') === 'tribea') {
+    service.value = 'Online storefront';
+    updateBrief();
+  }
+  document.querySelectorAll('[data-package]').forEach(link => {
+    link.addEventListener('click', () => {
+      service.value = link.dataset.package;
+      updateBrief();
+    });
+  });
+  idea.addEventListener('input', () => idea.setCustomValidity(''));
+  function compose() {
+    idea.setCustomValidity(idea.value.trim() ? '' : 'Please describe your project.');
+    if (!form.reportValidity()) return;
+    const business = form.elements.business.value.trim();
+    const launch = form.elements.launch.value.trim();
+    return ['Hi Gerald,\n', 'Project type: ' + service.value,
+      business && 'Business: ' + business, launch && 'Target launch: ' + launch,
+      '\n' + idea.value.trim()].filter(Boolean).join('\n');
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const body = compose();
+    if (!body) return;
+    feedback.textContent = 'If your email app did not open, copy the brief and email it to ' + email.slice(7) + '.';
+    window.location.href = email + '?subject=' + encodeURIComponent('Project inquiry — ' + service.value) + '&body=' + encodeURIComponent(body);
+  });
+  document.getElementById('copy').addEventListener('click', async () => {
+    const body = compose();
+    if (!body) return;
+    try {
+      await navigator.clipboard.writeText(body);
+      feedback.textContent = 'Brief copied. Send it to ' + email.slice(7) + '.';
+    } catch {
+      const field = document.createElement('textarea');
+      field.readOnly = true;
+      field.value = body;
+      field.setAttribute('aria-label', 'Copy this project brief');
+      feedback.textContent = 'Select and copy this text for your email.';
+      feedback.append(field);
+      field.select();
+    }
+  });
 
   /* ---------- Scroll reveal ---------- */
   const revealObserver = new IntersectionObserver(

@@ -30,7 +30,7 @@
     card.classList.remove('dragging');
     const bounds = stage.getBoundingClientRect();
     anchor = { x: bounds.width / 2, y: -30 };
-    length = window.matchMedia('(max-width: 640px)').matches ? 235 : 285;
+    length = window.matchMedia('(max-width: 640px)').matches ? 112 : 135;
     segment = length / count;
     lace.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
     points.length = 0;

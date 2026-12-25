@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Luma Dental Studio, a fictional Batangas clinic with an interactive appointment scheduling demo.">
+  <title>Luma Dental Studio · Appointment demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body id="home">
+  <header class="wrap">
+    <a class="brand" href="#home">
+      <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3" aria-hidden="true">
+        <path d="M5 26a19 19 0 0 0 38 0M13 26a11 11 0 0 0 22 0M24 4v13M8 10l8 9M40 10l-8 9"/>
+      </svg>
+      Luma <small>Dental Studio</small>
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#studio">Studio</a>
+      <a href="../../index.html#projects">Portfolio ↗</a>
+    </nav>
+    <button class="primary" data-book aria-haspopup="dialog">Book a visit</button>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">Batangas, PH · Studio concept</p>
+        <h1 id="headline">A brighter smile,<br><em>at your pace.</em></h1>
+        <p class="lead">Explore our dental services and choose a visit that fits your day.</p>
+        <div class="actions">
+          <button class="primary" data-book aria-haspopup="dialog">Book a visit ↗</button>
+          <a class="link" href="#services">View services ↓</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="studio.webp" alt="A dental chair in a bright, sunlit treatment room" fetchpriority="high">
+        <figcaption>Daily · 9 AM – 6 PM</figcaption>
+      </figure>
+    </section>
+    <section class="wrap" id="services" aria-labelledby="service-title">
+      <p class="eyebrow">Services</p>
+      <h2 id="service-title">What brings you in?</h2>
+      <div class="services">
+        <button class="service" aria-haspopup="dialog">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="16" cy="16" r="11"/><path d="m24 24 11 11M11 16h10M16 11v10"/>
+          </svg>
+          <strong>Dental checkup</strong>
+          <span>Meet the dentist and discuss your questions.</span>
+          <b>Book →</b>
+        </button>
+        <button class="service" aria-haspopup="dialog">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 7Q16 21 3 21Q16 21 16 36Q16 21 29 21Q16 21 16 7ZM30 2Q30 10 23 10Q30 10 30 18Q30 10 37 10Q30 10 30 2Z"/>
+          </svg>
+          <strong>Teeth cleaning</strong>
+          <span>Set aside time for a routine cleaning visit.</span>
+          <b>Book →</b>
+        </button>
+        <button class="service" aria-haspopup="dialog">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19A16 15 0 1 1 13 32L5 36 7 28Q4 24 4 19ZM12 20Q20 31 28 20"/>
+          </svg>
+          <strong>Smile consultation</strong>
+          <span>Talk through your cosmetic dentistry goals.</span>
+          <b>Book →</b>
+        </button>
+      </div>
+    </section>
+    <section class="wrap" id="studio">
+      <h2>The studio</h2>
+      <p>Luma is a fictional dental studio in Batangas. Try booking a sample visit without sharing personal details. All times are in Philippine time.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../../index.html#projects">← Back to Gerald’s portfolio</a>
+    <span>Studio concept · AI-generated image</span>
+  </footer>
+  <dialog id="booking" aria-labelledby="title" aria-describedby="notice">
+    <button class="close" aria-label="Close booking">×</button>
+    <p class="eyebrow" id="step"></p>
+    <h2 id="title" tabindex="-1"></h2>
+    <p class="demo" id="notice">Demo only. No appointment will be sent or reserved.</p>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>

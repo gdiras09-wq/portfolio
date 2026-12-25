@@ -37,7 +37,7 @@ for block in blocks:
         story.append(Paragraph(lines.pop(0), section))
     if not lines:
         continue
-    if lines[0].startswith(('SmartQR Ordering |', 'Autonomous Trash Can Companion |')):
+    if lines[0].startswith(('SmartQR Ordering |', 'Kape Sinta |')):
         title = Paragraph(escape(lines.pop(0)), sub)
         items = re.split(r'\n- ', '\n'.join(lines).removeprefix('- '))
         paragraphs = []
@@ -60,7 +60,7 @@ import fitz
 pdf = fitz.open(out)
 assert len(pdf) == 1, f'CV should be one page, got {len(pdf)}'
 text = ''.join(page.get_text() for page in pdf)
-for value in ['gdiras09@gmail.com', 'Tanauan City College', '2027', 'Sole developer', 'classmate']:
+for value in ['gdiras09@gmail.com', 'Tanauan City College', '2027', 'Sole developer', 'Kape Sinta']:
     assert value in text, f'Missing CV content: {value}'
 qa = ROOT / 'tmp/pdfs'
 qa.mkdir(parents=True, exist_ok=True)

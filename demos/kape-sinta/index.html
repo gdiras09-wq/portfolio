@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kape Sinta · Pickup menu</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="menu.js"></script>
+<header><a href="../../index.html#projects">← Portfolio</a><strong>Kape Sinta</strong><button id="bag" aria-haspopup="dialog">Bag (0)</button></header>
+<main>
+ <section class="hero">
+  <div><small>BATANGAS &nbsp; / &nbsp; CAFÉ CONCEPT</small>
+  <h1>Kape muna,<br><em>sinta.</em></h1>
+  <p>Bold Batangas barako, cold milk and a slow swirl of espresso over ice. Make the Barako Latte yours from ₱125.</p>
+  <div class="hero-actions">
+   <button id="featured" aria-haspopup="dialog">Customize my latte</button>
+   <a href="#menu">View menu ↓</a>
+  </div></div>
+  <img class="hero-photo" src="hero.webp" alt="Iced Barako Latte in a sunlit café" fetchpriority="high">
+ </section>
+ <section id="menu"><div class="bar"><h2>The menu</h2><div id="filters" role="group" aria-label="Filter drinks"><button aria-pressed="true">All</button><button aria-pressed="false">Coffee</button><button aria-pressed="false">Non-coffee</button></div></div>
+ <div id="drinks"></div></section>
+</main>
+<footer>Portfolio demo · AI-generated images · Sample prices · No real orders or payments</footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><h2 id="title" tabindex="-1"></h2><div id="content"></div></dialog>
+</html>

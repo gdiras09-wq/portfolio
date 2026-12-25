@@ -1,0 +1,195 @@
+:root {
+  --paper: #faf9f2;
+  --ink: #103f3d;
+  --body: #425f5c;
+  --teal: #12665c;
+  --mint: #d6eee2;
+  --rule: #c9dbd2;
+  --serif: Georgia, "Times New Roman", serif;
+  font: 100%/1.55 "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  scroll-padding-top: 24px;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p, figure, dd, fieldset { margin: 0 }
+body:has(dialog[open]) { overflow: hidden }
+.wrap { width: min(1180px, 89%); margin-inline: auto }
+a, button { color: inherit; text-decoration: none; cursor: pointer }
+button, input { font: inherit }
+button { border: 0; background: transparent; padding: 0 }
+button, a { touch-action: manipulation }
+button:disabled { cursor: not-allowed; opacity: .55 }
+:focus-visible { outline: 3px solid #985622; outline-offset: 4px }
+header, nav, .actions, footer { display: flex; align-items: center; gap: 1.5rem }
+header, footer { justify-content: space-between }
+header { min-height: 96px; border-bottom: 1px solid var(--rule) }
+.brand {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  font: 500 2.15rem/.95 var(--serif);
+  letter-spacing: -.06em;
+}
+.brand svg { grid-row: 1/3; width: 44px; height: 44px; color: var(--teal) }
+.brand small { font: 700 .55rem/1.3 Arial,sans-serif; text-transform: uppercase; letter-spacing: .17em }
+nav { gap: clamp(18px, 3vw, 52px) }
+nav a, .link, footer a { padding-block: 12px; font-weight: 600; font-size: .93rem }
+nav a:hover, footer a:hover, .link { text-decoration: underline; text-underline-offset: .32em }
+.link:hover { color: var(--teal) }
+.primary, .secondary, .slot {
+  min-height: 48px;
+  padding: .8rem 1.45rem;
+  border-radius: 50px;
+  background: var(--ink);
+  color: white;
+  font-size: .94rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.primary:hover { background: var(--teal) }
+.secondary, .slot { border: 1px solid #678879; color: var(--ink); background: transparent }
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 4%;
+  align-items: center;
+  padding-block: clamp(3rem, 5vw, 5rem);
+}
+.eyebrow { font-size: .74rem; font-weight: 700; text-transform: uppercase; color: var(--teal); letter-spacing: .145em }
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 29px;
+  height: 1px;
+  background: currentColor;
+  vertical-align: .32em;
+  margin-right: .8rem;
+}
+h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.055em }
+h1 { font-size: clamp(2.75rem, 6.15vw, 5.15rem); line-height: 1.01; margin-block: .3em }
+em { color: var(--teal) }
+.lead, #studio p { color: var(--body); font-size: clamp(1rem, 1.33vw, 1.15rem); line-height: 1.7; max-width: 44ch }
+.actions { flex-wrap: wrap; margin-top: 1.8rem; gap: 12px 24px }
+.hero-visual { isolation: isolate; position: relative; margin-right: 2%; min-width: 0 }
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border: 1px solid #8cb8a5;
+  border-radius: 45% 45% 20px 20px / 44% 44% 20px 20px;
+  background: var(--mint);
+  z-index: -1;
+}
+.hero-visual img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.25;
+  border-radius: 45% 45% 20px 20px / 44% 44% 20px 20px;
+  object-fit: cover;
+}
+figcaption {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  max-width: calc(100% - 36px);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 20px;
+  padding: .55rem 1rem;
+  font-size: .8rem;
+  font-weight: 600;
+}
+#services { padding-block: clamp(2rem, 3vw, 3.5rem) clamp(3rem, 5vw, 5rem); border-top: 1px solid var(--rule) }
+h2 { font-size: clamp(2.15rem, 3.7vw, 3.4rem); line-height: 1.12 }
+.eyebrow + h2 { margin-top: .65rem }
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 2rem }
+.service {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 2.3vw, 36px);
+  background: #fffef9;
+  border: 1px solid var(--rule);
+  border-radius: 22px;
+  gap: .75rem;
+}
+.service svg { width: 54px; height: 54px; padding: 12px; border-radius: 50%; background: var(--mint); color: var(--teal) }
+.service strong { font: 400 clamp(1.45rem, 2.2vw, 2rem)/1.16 var(--serif); letter-spacing: -.035em }
+.service span { color: var(--body); margin-bottom: .65rem }
+.service b { margin-top: auto; font-size: .92rem; color: var(--teal) }
+.service:hover, .option:hover, .secondary:hover, .slot:not(:disabled):hover { background: var(--mint); border-color: var(--teal); color: var(--ink) }
+#studio { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; background: var(--mint); border-radius: 25px; padding: clamp(24px, 4vw, 60px) }
+footer { padding-block: 32px; flex-wrap: wrap; color: var(--body); font-size: .85rem; gap: 10px }
+footer a { color: var(--teal) }
+.demo { font-size: .85rem; color: var(--body); margin-top: 1.35rem }
+dialog {
+  width: min(530px, 94%);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  border: none;
+  border-radius: 24px;
+  padding: clamp(20px, 4vw, 38px);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 18px 80px #062c2930;
+}
+dialog::backdrop { background: #042b28a8 }
+.close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; font-size: 1.6rem; border-radius: 50%; background: var(--mint) }
+.close:hover { background: var(--ink); color: white }
+dialog .eyebrow { margin-right: 34px }
+dialog h2 { margin-bottom: 1.35rem; font-size: clamp(1.9rem, 5vw, 2.45rem) }
+.options, .slots { display: grid; gap: 10px }
+.option, input { width: 100%; min-height: 50px; text-align: left; color: var(--ink); background: #fffef9; padding: .85rem 1rem; border: 1px solid #678879; border-radius: 14px }
+.option strong, .option span { display: block }
+.option span { color: var(--body); font-size: .92rem }
+.option[aria-pressed=true], .slot[aria-pressed=true], .slot[aria-pressed=true]:hover { background: var(--ink); color: white; border-color: var(--ink); box-shadow: inset 0 0 0 3px var(--mint) }
+.option[aria-pressed=true] span { color: white }
+label, legend { display: block; font-weight: 600; padding: 0; margin: 1.2rem 0 .55rem }
+fieldset { border: 0; padding: 0; min-width: 0; margin-top: 1rem }
+.slots { grid-template-columns: repeat(3, minmax(0,1fr)) }
+.slot { padding: .6rem .25rem }
+.summary > div { display: flex; justify-content: space-between; gap: 16px; padding-block: .85rem; border-bottom: 1px solid var(--rule) }
+dt { color: var(--body) }
+dd { text-align: right; font-weight: 600 }
+.error:not(:empty) { color: #8f2d1e; background: #fbe8df; padding: 12px; border-radius: 10px; margin-block: .85rem }
+dialog .actions { justify-content: space-between; gap: 12px }
+@media (max-width: 940px) {
+  .wrap { width: 92% }
+  .hero .actions { gap: 8px 14px }
+  .services { gap: 12px }
+  .hero-visual img { aspect-ratio: 1 }
+}
+@media (max-width: 740px) {
+  .wrap { width: 89% }
+  header { min-height: 78px; gap: 10px }
+  nav { display: none }
+  .brand { font-size: 1.72rem; gap: 4px 6px }
+  .brand svg { width: 33px; height: 33px }
+  .brand small { font-size: .48rem; letter-spacing: .13em }
+  header .primary { font-size: .83rem; padding: .7rem .9rem; min-height: 44px }
+  .hero, #studio, .services { grid-template-columns: minmax(0,1fr) }
+  .hero { gap: 30px; padding-block: 2.4rem 3rem }
+  h1 { font-size: clamp(2.45rem, 12vw, 4.4rem) }
+  .hero-visual img { aspect-ratio: 1.42 }
+  .hero-visual::before { inset: 9px -9px -9px 9px }
+  .hero .actions { margin-top: 1.2rem }
+  .hero .primary { padding-inline: 1rem }
+  .eyebrow { font-size: .68rem; letter-spacing: .1em }
+  figcaption { bottom: 12px; left: 12px; font-size: .74rem }
+  footer { flex-direction: column; align-items: flex-start }
+}
+@media (max-width: 440px) {
+  .slots { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  dialog .actions button { flex: 1 1 auto; padding-inline: 14px }
+  dialog .eyebrow::before { display: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  button { transition: background .18s, border-color .18s, color .18s, transform .18s }
+  .service:hover { transform: translateY(-3px) }
+}

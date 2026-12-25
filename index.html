@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Gerald Diras, Computer Engineering student building QR ordering tools, interactive dashboards, and projects connecting software with hardware." />
+  <meta name="description" content="Freelance web developer in the Philippines building responsive business websites, online shops and café menus. Browse projects and starting prices." />
   <meta name="theme-color" content="#09091b" />
-  <title>Gerald Diras — Portfolio</title>
+  <title>Gerald Diras — Freelance Web Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/reference.css" />
+  <link rel="stylesheet" href="css/freelance.css" />
 </head>
 <body>
 
@@ -20,10 +21,11 @@
     <a href="#home" class="nav-logo">Gerald<span>.</span></a>
     <nav id="nav-menu" class="nav-links" aria-label="Primary">
       <a href="#home" class="active" aria-current="location">Home</a>
-      <a href="#about">About</a>
+      <a href="#services">Services</a>
       <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a href="#contact">Get a quote ↗</a>
     </nav>
     <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
       <span></span><span></span><span></span>
@@ -33,77 +35,60 @@
   <main>
     <section id="home" class="hero">
       <div class="hero-content">
-        <p class="hero-eyebrow reveal">Web development · Hardware + software</p>
-        <h1 class="hero-title reveal">Hi, I'm <span>Gerald<br /> Diras</span></h1>
-        <p class="hero-role reveal">Computer Engineering Student &middot; Class of 2027</p>
-        <p class="hero-tagline reveal">I build restaurant ordering tools and dashboards that make device data easier to understand.</p>
+        <p class="hero-eyebrow reveal">Freelance web developer</p>
+        <h1 class="hero-title reveal">Websites for<br><span>small businesses.</span></h1>
+        <p class="hero-tagline reveal">I’m Gerald Diras, a web developer in Batangas. I build mobile-friendly websites where customers can explore your services, browse products and request a quote.</p>
         <div class="hero-cta reveal">
-          <a href="#projects" class="btn btn-primary">Explore my projects <span aria-hidden="true">↗</span></a>
-          <a href="output/pdf/Gerald-Diras-CV.pdf" download="Gerald-Diras-CV.pdf" class="btn btn-ghost">Download CV (PDF)</a>
-          <a href="#contact" class="btn btn-ghost"><span aria-hidden="true">✉</span> Contact Me</a>
+          <a href="#contact" class="btn btn-primary">Get a quote ↗</a>
+          <a href="#projects" class="btn btn-ghost">View my work ↓</a>
         </div>
-        <p class="hero-note reveal"><span class="status-dot"></span> Tanauan City College &middot; Web development &amp; IoT</p>
+        <p class="hero-note reveal"><span class="status-dot"></span> Landing pages from ₱2,500 &nbsp; · &nbsp; <a href="#pricing">See pricing ↓</a></p>
       </div>
-      <div class="lanyard-stage" id="lanyard-stage">
-        <div class="lanyard-glow" aria-hidden="true"></div>
-        <svg class="lace" id="lace" aria-hidden="true">
-          <defs><path id="lace-path" /></defs>
-          <use href="#lace-path" class="lace-edge" />
-          <use href="#lace-path" class="lace-body" />
-          <use href="#lace-path" class="lace-stitch" />
-          <text class="lace-lettering" dy="3"><textPath href="#lace-path" startOffset="20">GERALD DIRAS · CREATE &amp; EXPLORE · GERALD DIRAS ·</textPath></text>
-        </svg>
-        <div class="lanyard" id="lanyard">
-          <div class="lanyard-clip" aria-hidden="true"></div>
-          <button class="id-card" id="id-card" type="button" aria-label="Gerald Diras photo ID. Drag to swing, or use the arrow keys.">
-            <span class="id-hole" aria-hidden="true"></span>
-            <span class="id-topline"><span>GD / PORTFOLIO</span><span>2026</span></span>
-            <img src="assets/gerald-profile.jpg" alt="Gerald Diras" width="960" height="1280" fetchpriority="high" draggable="false" />
-            <span class="id-overlay" aria-hidden="true"></span>
-            <span class="id-caption"><span class="id-script">Gerald.</span><span class="id-name">GERALD DIRAS</span><span class="id-role">COMPUTER ENGINEERING STUDENT</span></span>
-            <span class="id-bottom"><span><span class="status-dot"></span> CURIOUS BY NATURE</span><span>✦</span></span>
-          </button>
+      <div class="portfolio-slider" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+        <div class="slides" aria-live="polite">
+          <a class="showcase" href="demos/tribea/index.html">
+            <div class="frame-top"><i aria-hidden="true"></i>01 / 04 &nbsp; · &nbsp; Online shop</div>
+            <img src="assets/tribea.png" alt="" fetchpriority="high">
+            <div class="frame-foot">Tribea Flower Studio <span>Open demo ↗</span></div>
+          </a>
+          <a class="showcase" href="#smartqr" hidden>
+            <div class="frame-top"><i aria-hidden="true"></i>02 / 04 &nbsp; · &nbsp; Restaurant ordering</div>
+            <img src="assets/smartqr-ordering.png" alt="">
+            <div class="frame-foot">SmartQR Ordering <span>View project ↓</span></div>
+          </a>
+          <a class="showcase" href="demos/kape-sinta/index.html" hidden>
+            <div class="frame-top"><i aria-hidden="true"></i>03 / 04 &nbsp; · &nbsp; Café pickup</div>
+            <img src="assets/kape-sinta.png" alt="">
+            <div class="frame-foot">Kape Sinta <span>Open demo ↗</span></div>
+          </a>
+          <a class="showcase" href="demos/luma/index.html" hidden>
+            <div class="frame-top"><i aria-hidden="true"></i>04 / 04 &nbsp; · &nbsp; Booking</div>
+            <img src="assets/luma.png" alt="">
+            <div class="frame-foot">Luma Dental Studio <span>Open demo ↗</span></div>
+          </a>
         </div>
-        <p class="lanyard-hint"><span aria-hidden="true">↔</span> Go on, give it a swing</p>
+        <div class="slide-controls" hidden>
+          <button type="button" aria-label="Previous project">←</button>
+          <button type="button" aria-label="Show Tribea" aria-pressed="true"></button>
+          <button type="button" aria-label="Show SmartQR" aria-pressed="false"></button>
+          <button type="button" aria-label="Show Kape Sinta" aria-pressed="false"></button>
+          <button type="button" aria-label="Show Luma Dental Studio" aria-pressed="false"></button>
+          <button type="button" aria-label="Next project">→</button>
+        </div>
       </div>
-      <a href="#about" class="hero-scroll" aria-label="Scroll to about">
+      <a href="#services" class="hero-scroll" aria-label="Scroll to services">
         <span>SCROLL TO EXPLORE</span><span aria-hidden="true">↓</span>
       </a>
     </section>
 
-    <section id="about" class="section">
+    <section class="section" id="services">
       <div class="container">
-        <p class="section-eyebrow reveal">A little introduction</p>
-        <h2 class="section-title reveal">About Me<span>.</span></h2>
-        <p class="section-intro reveal">From a table QR code to a device dashboard.</p>
-        <div class="about-grid">
-          <div class="about-text reveal">
-            <p>
-              I like projects with a clear task to solve. For my thesis, I built SmartQR Ordering to connect customers, cashiers, and kitchen staff through one ordering workflow.
-            </p>
-            <p>
-              I also built a smart-bin dashboard for a classmate, using simulated readings to explore how a fleet of devices could be monitored. I'm currently learning Arduino and embedded systems to connect more of my web work to physical devices.
-            </p>
-          </div>
-          <div class="about-details reveal">
-            <p class="detail-label">WHAT DRIVES ME</p>
-            <div class="about-stats">
-              <div class="stat">
-                <svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M9 12l-3 2.5L9 17m6-5 3 2.5-3 2.5"/></svg>
-                <span class="stat-label">Web Development</span>
-              </div>
-              <div class="stat">
-                <svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>
-                <span class="stat-label">Programming</span>
-              </div>
-              <div class="stat">
-                <svg class="about-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".5"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>
-                <span class="stat-label">Embedded Systems</span>
-              </div>
-            </div>
-            <p class="detail-label interests-label">INTERESTS &amp; EXPLORATIONS</p>
-            <div class="interest-tags"><span>Creative development</span><span>Arduino &amp; IoT</span><span>Hardware + software</span><span>Thoughtful interfaces</span></div>
-          </div>
+        <p class="section-eyebrow reveal">Services</p>
+        <h2 class="section-title reveal">What I can <span>build for you</span></h2>
+        <div class="offers">
+          <article class="reveal"><b>01 / WEB</b><h3>Business websites</h3><p>Show what you do, answer common questions and give customers a clear way to request a quote.</p><a href="#pricing">Compare packages ↘</a></article>
+          <article class="reveal"><b>02 / SHOP</b><h3>Online storefronts</h3><p>Let shoppers filter your catalog, choose a size and review their bag before checkout.</p><a href="demos/tribea/index.html">Explore a shop ↗</a></article>
+          <article class="reveal"><b>03 / FOOD</b><h3>Café menus</h3><p>Let customers customize drinks, check prices and choose a pickup time from their phones.</p><a href="demos/kape-sinta/index.html">Try a menu ↗</a></article>
         </div>
       </div>
     </section>
@@ -112,10 +97,24 @@
       <div class="container">
         <p class="section-eyebrow reveal">Work</p>
         <h2 class="section-title reveal">Selected <span>projects</span></h2>
-        <p class="section-intro reveal">Try the dashboard, follow the ordering workflow, or explore the code.</p>
+        <p class="section-intro reveal">Browse a flower shop, follow a restaurant order, customize a latte or try booking a dental visit.</p>
         <div class="projects-grid">
+          <article class="spotlight reveal">
+            <a class="shop-shot" href="demos/tribea/index.html" aria-label="Open Tribea shop demo"><img src="assets/tribea.png" alt="Tribea flower shop with a pink bouquet and product gallery" loading="lazy" /></a>
+            <div class="card-body">
+              <b>FEATURED / STOREFRONT DEMO</b>
+              <h3>Tribea Flower Studio</h3>
+              <p>How do you help someone pick a gift when they don’t know flower names? Tribea lets shoppers start with the occasion, save favorites and compare bouquet sizes in pesos.</p>
+              <div class="card-tags"><span>JavaScript</span><span>CSS</span><span>Responsive design</span></div>
+              <div class="shop-actions">
+                <a class="btn btn-primary" href="demos/tribea/index.html">Try the shop ↗</a>
+                <a class="card-link" href="#contact" data-package="Online storefront">Request a similar shop ↓</a>
+              </div>
+              <p class="project-demo-note">Interactive preview with sample products and AI-generated photos. No orders or payments are processed.</p>
+            </div>
+          </article>
 
-          <article class="card reveal">
+          <article class="card reveal" id="smartqr" tabindex="-1">
             <div class="card-media" style="--hue: 200">
               <img src="assets/smartqr-ordering.png" alt="SmartQR Ordering website showing customer ordering, cashier dashboard, and kitchen display interfaces" width="1440" height="900" loading="lazy" decoding="async" />
             </div>
@@ -133,37 +132,40 @@
                   <dt>The technical focus</dt><dd>Node.js and Express support the application, Socket.IO provides live updates, and SQLite stores data.</dd>
                 </dl>
               </details>
-              <div class="project-actions">
-                <a class="card-link" href="https://github.com/gdiras09-wq/SmartQR-Ordering#try-the-full-flow" target="_blank" rel="noopener">Setup &amp; walkthrough <span aria-hidden="true">↗</span></a>
-                <a class="card-link" href="https://github.com/gdiras09-wq/SmartQR-Ordering" target="_blank" rel="noopener" aria-label="View SmartQR Ordering source code on GitHub">Source code <span aria-hidden="true">↗</span></a>
-              </div>
+              <a class="card-link" href="assets/smartqr-ordering.png" target="_blank" rel="noopener">View ordering screens ↗</a>
               <p class="project-demo-note">Runs locally with Node.js. Includes simulated e-wallet payments.</p>
             </div>
           </article>
 
           <article class="card reveal">
-            <div class="card-media" style="--hue: 300">
-              <img src="assets/trash-can-companion.png" alt="Autonomous Trash Can Companion dashboard showing fill levels, battery status, fleet monitoring, and trend charts" width="1440" height="900" loading="lazy" decoding="async" />
-            </div>
+            <a class="card-media" style="--hue: 45;display:block" href="demos/kape-sinta/index.html" aria-label="Open Kape Sinta café demo">
+              <img src="assets/kape-sinta.png" alt="Kape Sinta café menu featuring an iced Barako Latte" width="1440" height="900" loading="lazy" />
+            </a>
             <div class="card-body">
-              <h3>Autonomous Trash Can Companion</h3>
-              <p>A dashboard for a five-bin fleet at Tanauan City College. Device selection, fill levels, battery readings, trend charts, and event history help make changing device conditions easier to inspect.</p>
-              <p class="project-context">Built for a classmate &middot; Sole developer &middot; Simulated telemetry</p>
-              <div class="card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Canvas</span><span>Telemetry Simulation</span></div>
-              <details class="project-details">
-                <summary>Inside the project</summary>
-                <dl>
-                  <dt>My role</dt><dd>Sole developer. I independently built this dashboard for a classmate, including its interface, charts, and telemetry simulation.</dd>
-                  <dt>The problem</dt><dd>Making the condition of several smart bins visible in one place.</dd>
-                  <dt>The workflow</dt><dd>Select a device → inspect its readings and history → use simulation controls to explore changes.</dd>
-                  <dt>The technical focus</dt><dd>JavaScript drives the simulated readings and interactions, while Canvas renders trend charts. This project explores the monitoring interface before live device integration.</dd>
-                </dl>
-              </details>
-              <div class="project-actions">
-                <a class="card-link" href="demos/trash-can/" target="_blank" rel="noopener" aria-label="Try the smart-bin dashboard demo">Try the dashboard <span aria-hidden="true">↗</span></a>
-                <a class="card-link" href="https://github.com/gdiras09-wq/App" target="_blank" rel="noopener" aria-label="View Autonomous Trash Can Companion source code on GitHub">Source code <span aria-hidden="true">↗</span></a>
+              <h3>Kape Sinta</h3>
+              <p>A mobile pickup menu for a Batangas café concept. Customers can browse drinks, choose a size and sweetness level, and see the total before selecting a pickup time.</p>
+              <p class="project-context">Concept project &middot; Interactive café menu</p>
+              <div class="card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SVG</span></div>
+              <div class="shop-actions">
+                <a class="card-link" href="demos/kape-sinta/index.html">Try the café menu ↗</a>
+                <a class="card-link" href="#contact" data-package="Café menu">Request a similar menu ↓</a>
               </div>
-              <p class="project-demo-note">Select a bin, adjust its readings, and watch the charts change.</p>
+              <p class="project-demo-note">Interactive preview with AI-generated drink images. No real orders or payments.</p>
+            </div>
+          </article>
+
+          <article class="spotlight reveal">
+            <a class="shop-shot clinic-shot" href="demos/luma/index.html" aria-label="Open Luma Dental Studio booking demo"><img src="assets/luma.png" alt="Luma Dental Studio appointment website" loading="lazy"></a>
+            <div class="card-body">
+              <b>PROFESSIONAL SERVICES / BOOKING</b>
+              <h3>Luma Dental Studio</h3>
+              <p>Visitors choose a service, find a time that works and review their visit before confirming. Try changing the time without starting over.</p>
+              <div class="card-tags"><span>Appointment scheduling</span><span>JavaScript</span></div>
+              <div class="shop-actions">
+                <a class="btn btn-primary" href="demos/luma/index.html">Try booking ↗</a>
+                <a class="card-link" href="#contact" data-package="Booking website">Request a booking site ↓</a>
+              </div>
+              <p class="project-demo-note">Fictional clinic with an AI-generated interior. No patient details or real reservations.</p>
             </div>
           </article>
 
@@ -171,7 +173,59 @@
       </div>
     </section>
 
-    <section id="skills" class="section">
+    <section id="pricing" class="section">
+      <div class="container">
+        <p class="section-eyebrow reveal">Pricing in Philippine pesos</p>
+        <h2 class="section-title reveal">Starting <span>prices</span></h2>
+        <div class="offers">
+          <article class="reveal"><h3>Landing page</h3><strong>₱2,500</strong><p>One responsive page for a service, promotion or personal portfolio with a direct contact link.</p><a href="#contact" data-package="Landing page">Request a quote ↗</a></article>
+          <article class="reveal"><h3>Business site</h3><strong>₱5,000</strong><p>A multi-page site with services, a gallery of your work and an inquiry form.</p><a href="#contact" data-package="Business site">Request a quote ↗</a></article>
+          <article class="reveal"><h3>Custom web app</h3><strong>₱10,000+</strong><p>A database-backed tool for your workflow, such as a product catalog with order tracking.</p><a href="#contact" data-package="Custom web app">Request a quote ↗</a></article>
+        </div>
+        <p class="terms">Storefronts are quoted individually based on catalog size and checkout needs. Hosting, domains and paid services are separate. Optional maintenance starts at ₱500 per month.</p>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container profile">
+        <div>
+          <p class="section-eyebrow">Your developer</p>
+          <h2 class="section-title">Hi, I’m <span>Gerald.</span></h2>
+          <p>I’m a freelance web developer and Computer Engineering student at Tanauan City College. You’ll work directly with me from the first sketch to the finished site.</p>
+          <h3>How we’ll work together</h3>
+          <ol>
+            <li><strong>Plan the site.</strong> Tell me what you sell and what customers should do next. We’ll agree on the pages, price and timeline before work starts.</li>
+            <li><strong>Review a working preview.</strong> Try the layout on your phone and share feedback while I build.</li>
+            <li><strong>Prepare for launch.</strong> We’ll check links, forms and mobile layouts together and go over how to keep the site updated.</li>
+          </ol>
+          <a class="card-link" href="#contact">Discuss your project ↗</a>
+        </div>
+      <div class="lanyard-stage" id="lanyard-stage">
+        <div class="lanyard-glow" aria-hidden="true"></div>
+        <svg class="lace" id="lace" aria-hidden="true">
+          <defs><path id="lace-path" /></defs>
+          <use href="#lace-path" class="lace-edge" />
+          <use href="#lace-path" class="lace-body" />
+          <use href="#lace-path" class="lace-stitch" />
+          <text class="lace-lettering" dy="3"><textPath href="#lace-path" startOffset="20">GERALD DIRAS · CREATE &amp; EXPLORE · GERALD DIRAS ·</textPath></text>
+        </svg>
+        <div class="lanyard" id="lanyard">
+          <div class="lanyard-clip" aria-hidden="true"></div>
+          <button class="id-card" id="id-card" type="button" aria-label="Gerald Diras photo ID. Drag to swing, or use the arrow keys.">
+            <span class="id-hole" aria-hidden="true"></span>
+            <span class="id-topline"><span>GD / PORTFOLIO</span><span>2026</span></span>
+            <img src="assets/gerald-profile.jpg" alt="Gerald Diras" width="960" height="1280" loading="lazy" draggable="false" />
+            <span class="id-overlay" aria-hidden="true"></span>
+            <span class="id-caption"><span class="id-script">Gerald.</span><span class="id-name">GERALD DIRAS</span><span class="id-role">FREELANCE WEB DEVELOPER</span></span>
+            <span class="id-bottom"><span><span class="status-dot"></span> BATANGAS, PH</span><span>✦</span></span>
+          </button>
+        </div>
+        <p class="lanyard-hint"><span aria-hidden="true">↔</span> Go on, give it a swing</p>
+      </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section"><details class="toolbox"><summary>Explore my technical skills</summary>
       <div class="container">
         <p class="section-eyebrow reveal">My digital toolbox</p>
         <h2 class="section-title reveal">Skills &amp; <span>Technologies</span></h2>
@@ -202,16 +256,27 @@
         </div>
         <p class="skills-note" id="skills-status" role="status">14 technologies &middot; All</p>
       </div>
-    </section>
+    </details></section>
 
     <section id="contact" class="section">
       <div class="container container-narrow">
         <p class="section-eyebrow reveal">Contact</p>
-        <h2 class="section-title reveal">Let's build something <span>together</span></h2>
+        <h2 class="section-title reveal">Request a <span>quote</span></h2>
         <p class="contact-intro reveal">
-          Interested in a project or want to collaborate? Email me at
+          Share your project details below or email me directly at
           <a class="contact-email" href="mailto:gdiras09@gmail.com">gdiras09@gmail.com</a>.
         </p>
+        <form class="brief reveal" id="brief">
+          <label>Project type<select name="package"><option>Not sure yet</option><option>Landing page</option><option>Business site</option><option>Online storefront</option><option>Custom web app</option><option>Café menu</option><option>Booking website</option><option>Maintenance</option></select></label>
+          <p id="estimate" aria-live="polite">Describe your goals and I’ll suggest a suitable option.</p>
+          <div class="quote-fields">
+            <label>Business name (optional)<input name="business" autocomplete="organization" maxlength="80" placeholder="Your business"></label>
+            <label>Target launch (optional)<input name="launch" maxlength="55" placeholder="e.g. Next month"></label>
+          </div>
+          <label>What would you like to build?<textarea name="idea" rows="4" required maxlength="900" placeholder="Tell me about your business, your goals and your timeline."></textarea></label>
+          <div class="brief-row"><button class="btn btn-primary" type="submit">Open email draft ↗</button><button class="btn btn-ghost" type="button" id="copy">Copy brief</button></div>
+          <small role="status" id="feedback">Review and send the draft in your email app.</small>
+        </form>
         <div class="contact-actions reveal">
           <a class="btn btn-primary" href="mailto:gdiras09@gmail.com">Email me <span aria-hidden="true">&#9993;</span></a>
           <a class="btn btn-ghost" href="https://github.com/gdiras09-wq" target="_blank" rel="noopener">Visit my GitHub <span aria-hidden="true">↗</span></a>
@@ -223,7 +288,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© <span id="year"></span> Gerald Diras<span class="footer-divider">/</span> Designed with care. Built with curiosity.</p>
+      <p>© <span id="year"></span> Gerald Diras<span class="footer-divider">/</span> Freelance web developer · Batangas, Philippines</p>
     </div>
   </footer>
 
