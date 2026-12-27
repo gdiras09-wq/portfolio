@@ -4,14 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Freelance web developer in the Philippines building responsive business websites, online shops and café menus. Browse projects and starting prices." />
-  <meta name="theme-color" content="#09091b" />
+  <meta name="theme-color" content="#10211a" />
   <title>Gerald Diras — Freelance Web Developer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2c49b'/%3E%3Cpath d='M22.5 11.5a8 8 0 1 0 1.5 5.5h-7' fill='none' stroke='%2310211a' stroke-width='4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Figtree:wght@400..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/reference.css" />
   <link rel="stylesheet" href="css/freelance.css" />
+  <link rel="stylesheet" href="css/theme.css" />
 </head>
 <body>
 
@@ -25,7 +27,7 @@
       <a href="#projects">Projects</a>
       <a href="#pricing">Pricing</a>
       <a href="#about">About</a>
-      <a href="#contact">Get a quote ↗</a>
+      <a href="#contact">Get a quote<span class="arr"> ↗</span></a>
     </nav>
     <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
       <span></span><span></span><span></span>
@@ -39,32 +41,37 @@
         <h1 class="hero-title reveal">Websites for<br><span>small businesses.</span></h1>
         <p class="hero-tagline reveal">I’m Gerald Diras, a web developer in Batangas. I build mobile-friendly websites where customers can explore your services, browse products and request a quote.</p>
         <div class="hero-cta reveal">
-          <a href="#contact" class="btn btn-primary">Get a quote ↗</a>
-          <a href="#projects" class="btn btn-ghost">View my work ↓</a>
+          <a href="#contact" class="btn btn-primary"><span class="lbl">Get a quote<span class="arr"> ↗</span></span></a>
+          <a href="#projects" class="btn btn-ghost"><span class="lbl">View my work<span class="arr"> ↓</span></span></a>
         </div>
-        <p class="hero-note reveal"><span class="status-dot"></span> Landing pages from ₱2,500 &nbsp; · &nbsp; <a href="#pricing">See pricing ↓</a></p>
+        <p class="hero-note reveal"><span class="status-dot"></span> Landing pages from ₱2,500 &nbsp; · &nbsp; <a href="#pricing">See pricing<span class="arr"> ↓</span></a></p>
       </div>
       <div class="portfolio-slider" role="region" aria-roledescription="carousel" aria-label="Featured projects">
         <div class="slides" aria-live="polite">
           <a class="showcase" href="demos/tribea/index.html">
-            <div class="frame-top"><i aria-hidden="true"></i>01 / 04 &nbsp; · &nbsp; Online shop</div>
+            <div class="frame-top"><i aria-hidden="true"></i>01 / 05 &nbsp; · &nbsp; Online shop</div>
             <img src="assets/tribea.png" alt="" fetchpriority="high">
-            <div class="frame-foot">Tribea Flower Studio <span>Open demo ↗</span></div>
+            <div class="frame-foot">Tribea Flower Studio <span>Open demo<span class="arr"> ↗</span></span></div>
           </a>
           <a class="showcase" href="#smartqr" hidden>
-            <div class="frame-top"><i aria-hidden="true"></i>02 / 04 &nbsp; · &nbsp; Restaurant ordering</div>
-            <img src="assets/smartqr-ordering.png" alt="">
-            <div class="frame-foot">SmartQR Ordering <span>View project ↓</span></div>
+            <div class="frame-top"><i aria-hidden="true"></i>02 / 05 &nbsp; · &nbsp; Restaurant ordering</div>
+            <img src="assets/smartqr-kitchen.webp" alt="">
+            <div class="frame-foot">SmartQR Ordering <span>View project<span class="arr"> ↓</span></span></div>
           </a>
           <a class="showcase" href="demos/kape-sinta/index.html" hidden>
-            <div class="frame-top"><i aria-hidden="true"></i>03 / 04 &nbsp; · &nbsp; Café pickup</div>
+            <div class="frame-top"><i aria-hidden="true"></i>03 / 05 &nbsp; · &nbsp; Café pickup</div>
             <img src="assets/kape-sinta.png" alt="">
-            <div class="frame-foot">Kape Sinta <span>Open demo ↗</span></div>
+            <div class="frame-foot">Kape Sinta <span>Open demo<span class="arr"> ↗</span></span></div>
           </a>
           <a class="showcase" href="demos/luma/index.html" hidden>
-            <div class="frame-top"><i aria-hidden="true"></i>04 / 04 &nbsp; · &nbsp; Booking</div>
+            <div class="frame-top"><i aria-hidden="true"></i>04 / 05 &nbsp; · &nbsp; Booking</div>
             <img src="assets/luma.png" alt="">
-            <div class="frame-foot">Luma Dental Studio <span>Open demo ↗</span></div>
+            <div class="frame-foot">Luma Dental Studio <span>Open demo<span class="arr"> ↗</span></span></div>
+          </a>
+          <a class="showcase" href="#magpie" hidden>
+            <div class="frame-top"><i aria-hidden="true"></i>05 / 05 &nbsp; · &nbsp; AI research</div>
+            <img src="assets/magpie.png" alt="">
+            <div class="frame-foot">Magpie <span>View project<span class="arr"> ↓</span></span></div>
           </a>
         </div>
         <div class="slide-controls" hidden>
@@ -73,6 +80,7 @@
           <button type="button" aria-label="Show SmartQR" aria-pressed="false"></button>
           <button type="button" aria-label="Show Kape Sinta" aria-pressed="false"></button>
           <button type="button" aria-label="Show Luma Dental Studio" aria-pressed="false"></button>
+          <button type="button" aria-label="Show Magpie" aria-pressed="false"></button>
           <button type="button" aria-label="Next project">→</button>
         </div>
       </div>
@@ -86,9 +94,9 @@
         <p class="section-eyebrow reveal">Services</p>
         <h2 class="section-title reveal">What I can <span>build for you</span></h2>
         <div class="offers">
-          <article class="reveal"><b>01 / WEB</b><h3>Business websites</h3><p>Show what you do, answer common questions and give customers a clear way to request a quote.</p><a href="#pricing">Compare packages ↘</a></article>
-          <article class="reveal"><b>02 / SHOP</b><h3>Online storefronts</h3><p>Let shoppers filter your catalog, choose a size and review their bag before checkout.</p><a href="demos/tribea/index.html">Explore a shop ↗</a></article>
-          <article class="reveal"><b>03 / FOOD</b><h3>Café menus</h3><p>Let customers customize drinks, check prices and choose a pickup time from their phones.</p><a href="demos/kape-sinta/index.html">Try a menu ↗</a></article>
+          <article class="reveal"><b>01 / Web</b><h3>Business websites</h3><p>Show what you do, answer common questions and give customers a clear way to request a quote.</p><a href="#pricing">Compare packages<span class="arr"> ↘</span></a></article>
+          <article class="reveal"><b>02 / Shop</b><h3>Online storefronts</h3><p>Let shoppers filter your catalog, choose a size and review their bag before checkout.</p><a href="demos/tribea/index.html">Explore a shop<span class="arr"> ↗</span></a></article>
+          <article class="reveal"><b>03 / Food</b><h3>Café menus</h3><p>Let customers customize drinks, check prices and choose a pickup time from their phones.</p><a href="demos/kape-sinta/index.html">Try a menu<span class="arr"> ↗</span></a></article>
         </div>
       </div>
     </section>
@@ -97,18 +105,18 @@
       <div class="container">
         <p class="section-eyebrow reveal">Work</p>
         <h2 class="section-title reveal">Selected <span>projects</span></h2>
-        <p class="section-intro reveal">Browse a flower shop, follow a restaurant order, customize a latte or try booking a dental visit.</p>
+        <p class="section-intro reveal">Browse a flower shop, follow a restaurant order, customize a latte, try booking a dental visit or see an AI research assistant.</p>
         <div class="projects-grid">
           <article class="spotlight reveal">
             <a class="shop-shot" href="demos/tribea/index.html" aria-label="Open Tribea shop demo"><img src="assets/tribea.png" alt="Tribea flower shop with a pink bouquet and product gallery" loading="lazy" /></a>
             <div class="card-body">
-              <b>FEATURED / STOREFRONT DEMO</b>
+              <b>Featured / Storefront demo</b>
               <h3>Tribea Flower Studio</h3>
               <p>How do you help someone pick a gift when they don’t know flower names? Tribea lets shoppers start with the occasion, save favorites and compare bouquet sizes in pesos.</p>
               <div class="card-tags"><span>JavaScript</span><span>CSS</span><span>Responsive design</span></div>
               <div class="shop-actions">
-                <a class="btn btn-primary" href="demos/tribea/index.html">Try the shop ↗</a>
-                <a class="card-link" href="#contact" data-package="Online storefront">Request a similar shop ↓</a>
+                <a class="btn btn-primary" href="demos/tribea/index.html"><span class="lbl">Try the shop<span class="arr"> ↗</span></span></a>
+                <a class="card-link" href="#contact" data-package="Online storefront">Request a similar shop<span class="arr"> ↓</span></a>
               </div>
               <p class="project-demo-note">Interactive preview with sample products and AI-generated photos. No orders or payments are processed.</p>
             </div>
@@ -116,7 +124,7 @@
 
           <article class="card reveal" id="smartqr" tabindex="-1">
             <div class="card-media" style="--hue: 200">
-              <img src="assets/smartqr-ordering.png" alt="SmartQR Ordering website showing customer ordering, cashier dashboard, and kitchen display interfaces" width="1440" height="900" loading="lazy" decoding="async" />
+              <img src="assets/smartqr-demo-poster.webp" alt="One SmartQR order on three screens: the customer’s phone, the cashier’s payment details and the kitchen queue" width="1920" height="1080" loading="lazy" decoding="async" />
             </div>
             <div class="card-body">
               <h3>SmartQR Ordering</h3>
@@ -132,8 +140,8 @@
                   <dt>The technical focus</dt><dd>Node.js and Express support the application, Socket.IO provides live updates, and SQLite stores data.</dd>
                 </dl>
               </details>
-              <a class="card-link" href="assets/smartqr-ordering.png" target="_blank" rel="noopener">View ordering screens ↗</a>
-              <p class="project-demo-note">Runs locally with Node.js. Includes simulated e-wallet payments.</p>
+              <a class="card-link" href="dev/#projects">See the screens and demo<span class="arr"> ↗</span></a>
+              <p class="project-demo-note">Screens show sample data. Runs locally with Node.js. Handles cash payments; online payment is not set up yet.</p>
             </div>
           </article>
 
@@ -147,8 +155,8 @@
               <p class="project-context">Concept project &middot; Interactive café menu</p>
               <div class="card-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SVG</span></div>
               <div class="shop-actions">
-                <a class="card-link" href="demos/kape-sinta/index.html">Try the café menu ↗</a>
-                <a class="card-link" href="#contact" data-package="Café menu">Request a similar menu ↓</a>
+                <a class="card-link" href="demos/kape-sinta/index.html">Try the café menu<span class="arr"> ↗</span></a>
+                <a class="card-link" href="#contact" data-package="Café menu">Request a similar menu<span class="arr"> ↓</span></a>
               </div>
               <p class="project-demo-note">Interactive preview with AI-generated drink images. No real orders or payments.</p>
             </div>
@@ -157,15 +165,40 @@
           <article class="spotlight reveal">
             <a class="shop-shot clinic-shot" href="demos/luma/index.html" aria-label="Open Luma Dental Studio booking demo"><img src="assets/luma.png" alt="Luma Dental Studio appointment website" loading="lazy"></a>
             <div class="card-body">
-              <b>PROFESSIONAL SERVICES / BOOKING</b>
+              <b>Professional services / Booking</b>
               <h3>Luma Dental Studio</h3>
               <p>Visitors choose a service, find a time that works and review their visit before confirming. Try changing the time without starting over.</p>
               <div class="card-tags"><span>Appointment scheduling</span><span>JavaScript</span></div>
               <div class="shop-actions">
-                <a class="btn btn-primary" href="demos/luma/index.html">Try booking ↗</a>
-                <a class="card-link" href="#contact" data-package="Booking website">Request a booking site ↓</a>
+                <a class="btn btn-primary" href="demos/luma/index.html"><span class="lbl">Try booking<span class="arr"> ↗</span></span></a>
+                <a class="card-link" href="#contact" data-package="Booking website">Request a booking site<span class="arr"> ↓</span></a>
               </div>
               <p class="project-demo-note">Fictional clinic with an AI-generated interior. No patient details or real reservations.</p>
+            </div>
+          </article>
+
+          <article class="spotlight reveal" id="magpie" tabindex="-1">
+            <a class="shop-shot magpie-shot" href="assets/magpie.png" target="_blank" rel="noopener" aria-label="View the Magpie screenshot"><img src="assets/magpie.png" alt="Magpie answering a question about noise-cancelling headphones, with numbered links to its sources" loading="lazy"></a>
+            <div class="card-body">
+              <b>AI web app / Research</b>
+              <h3>Magpie</h3>
+              <p>Ask a question and Magpie searches the web, then answers with numbered sources you can open and check. If the search fails, it tells you.</p>
+              <p class="project-context">Personal project &middot; Built with AI assistance</p>
+              <div class="card-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>AI APIs</span></div>
+              <details class="project-details">
+                <summary>Inside the project</summary>
+                <dl>
+                  <dt>My role</dt><dd>I set the idea, features and direction, and tested it as I used it. The code was written with Claude Code, an AI coding tool.</dd>
+                  <dt>The problem</dt><dd>AI answers are hard to trust when you can’t see where they came from.</dd>
+                  <dt>The workflow</dt><dd>Question → web search → answer with numbered sources → suggested follow-ups.</dd>
+                  <dt>The technical focus</dt><dd>Answers stream in live from a choice of AI models. A link only becomes a numbered source if the search really returned that page.</dd>
+                </dl>
+              </details>
+              <div class="shop-actions">
+                <a class="card-link" href="assets/magpie.png" target="_blank" rel="noopener">View the app<span class="arr"> ↗</span></a>
+                <a class="card-link" href="#contact" data-package="Custom web app">Request a custom app<span class="arr"> ↓</span></a>
+              </div>
+              <p class="project-demo-note">Runs locally with Node.js. AI answers can be wrong, so sources are linked for checking.</p>
             </div>
           </article>
 
@@ -178,9 +211,9 @@
         <p class="section-eyebrow reveal">Pricing in Philippine pesos</p>
         <h2 class="section-title reveal">Starting <span>prices</span></h2>
         <div class="offers">
-          <article class="reveal"><h3>Landing page</h3><strong>₱2,500</strong><p>One responsive page for a service, promotion or personal portfolio with a direct contact link.</p><a href="#contact" data-package="Landing page">Request a quote ↗</a></article>
-          <article class="reveal"><h3>Business site</h3><strong>₱5,000</strong><p>A multi-page site with services, a gallery of your work and an inquiry form.</p><a href="#contact" data-package="Business site">Request a quote ↗</a></article>
-          <article class="reveal"><h3>Custom web app</h3><strong>₱10,000+</strong><p>A database-backed tool for your workflow, such as a product catalog with order tracking.</p><a href="#contact" data-package="Custom web app">Request a quote ↗</a></article>
+          <article class="reveal"><h3>Landing page</h3><strong>₱2,500</strong><p>One responsive page for a service, promotion or personal portfolio with a direct contact link.</p><a href="#contact" data-package="Landing page">Request a quote<span class="arr"> ↗</span></a></article>
+          <article class="reveal"><h3>Business site</h3><strong>₱5,000</strong><p>A multi-page site with services, a gallery of your work and an inquiry form.</p><a href="#contact" data-package="Business site">Request a quote<span class="arr"> ↗</span></a></article>
+          <article class="reveal"><h3>Custom web app</h3><strong>₱10,000+</strong><p>A database-backed tool for your workflow, such as a product catalog with order tracking.</p><a href="#contact" data-package="Custom web app">Request a quote<span class="arr"> ↗</span></a></article>
         </div>
         <p class="terms">Storefronts are quoted individually based on catalog size and checkout needs. Hosting, domains and paid services are separate. Optional maintenance starts at ₱500 per month.</p>
       </div>
@@ -198,7 +231,7 @@
             <li><strong>Review a working preview.</strong> Try the layout on your phone and share feedback while I build.</li>
             <li><strong>Prepare for launch.</strong> We’ll check links, forms and mobile layouts together and go over how to keep the site updated.</li>
           </ol>
-          <a class="card-link" href="#contact">Discuss your project ↗</a>
+          <a class="card-link" href="#contact">Discuss your project<span class="arr"> ↗</span></a>
         </div>
       <div class="lanyard-stage" id="lanyard-stage">
         <div class="lanyard-glow" aria-hidden="true"></div>
@@ -211,16 +244,17 @@
         </svg>
         <div class="lanyard" id="lanyard">
           <div class="lanyard-clip" aria-hidden="true"></div>
-          <button class="id-card" id="id-card" type="button" aria-label="Gerald Diras photo ID. Drag to swing, or use the arrow keys.">
+          <button class="id-card" id="id-card" type="button">
             <span class="id-hole" aria-hidden="true"></span>
-            <span class="id-topline"><span>GD / PORTFOLIO</span><span>2026</span></span>
-            <img src="assets/gerald-profile.jpg" alt="Gerald Diras" width="960" height="1280" loading="lazy" draggable="false" />
+            <span class="id-topline" aria-hidden="true"><span>GD / PORTFOLIO</span><span>2026</span></span>
+            <img src="assets/gerald-profile.jpg" alt="Photo ID:" width="960" height="1280" loading="lazy" draggable="false" />
             <span class="id-overlay" aria-hidden="true"></span>
-            <span class="id-caption"><span class="id-script">Gerald.</span><span class="id-name">GERALD DIRAS</span><span class="id-role">FREELANCE WEB DEVELOPER</span></span>
-            <span class="id-bottom"><span><span class="status-dot"></span> BATANGAS, PH</span><span>✦</span></span>
+            <span class="id-caption"><span class="id-script" aria-hidden="true">Gerald.</span><span class="id-name">GERALD DIRAS</span><span class="id-role">FREELANCE WEB DEVELOPER</span></span>
+            <span class="id-bottom"><span><span class="status-dot"></span> BATANGAS, PH</span><span aria-hidden="true">✦</span></span>
+            <span class="sr-only">Drag to swing or stretch, or use the arrow keys.</span>
           </button>
         </div>
-        <p class="lanyard-hint"><span aria-hidden="true">↔</span> Go on, give it a swing</p>
+        <p class="lanyard-hint"><span aria-hidden="true">↔</span> Go on, pull it</p>
       </div>
       </div>
     </section>
@@ -274,12 +308,12 @@
             <label>Target launch (optional)<input name="launch" maxlength="55" placeholder="e.g. Next month"></label>
           </div>
           <label>What would you like to build?<textarea name="idea" rows="4" required maxlength="900" placeholder="Tell me about your business, your goals and your timeline."></textarea></label>
-          <div class="brief-row"><button class="btn btn-primary" type="submit">Open email draft ↗</button><button class="btn btn-ghost" type="button" id="copy">Copy brief</button></div>
+          <div class="brief-row"><button class="btn btn-primary" type="submit"><span class="lbl">Open email draft<span class="arr"> ↗</span></span></button><button class="btn btn-ghost" type="button" id="copy">Copy brief</button></div>
           <small role="status" id="feedback">Review and send the draft in your email app.</small>
         </form>
         <div class="contact-actions reveal">
           <a class="btn btn-primary" href="mailto:gdiras09@gmail.com">Email me <span aria-hidden="true">&#9993;</span></a>
-          <a class="btn btn-ghost" href="https://github.com/gdiras09-wq" target="_blank" rel="noopener">Visit my GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/gdiras09-wq" target="_blank" rel="noopener">Visit my GitHub<span class="arr" aria-hidden="true"> ↗</span></a>
           <a class="btn btn-ghost" href="output/pdf/Gerald-Diras-CV.pdf" download="Gerald-Diras-CV.pdf">Download CV (PDF)</a>
         </div>
       </div>
@@ -288,7 +322,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© <span id="year"></span> Gerald Diras<span class="footer-divider">/</span> Freelance web developer · Batangas, Philippines</p>
+      <p>© <span id="year"></span> Gerald Diras<span class="footer-divider">/</span> Freelance web developer · Batangas, Philippines<span class="footer-divider">/</span><a class="footer-link" href="dev/">For recruiters</a></p>
     </div>
   </footer>
 

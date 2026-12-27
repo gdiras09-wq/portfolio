@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gerald Diras, 3rd year Computer Engineering student at Tanauan City College in Batangas, looking for a web development OJT." />
+  <meta name="theme-color" content="#10211a" />
+  <title>Gerald Diras | Computer Engineering Student</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2c49b'/%3E%3Cpath d='M22.5 11.5a8 8 0 1 0 1.5 5.5h-7' fill='none' stroke='%2310211a' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Figtree:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/reference.css" />
+  <link rel="stylesheet" href="../css/freelance.css" />
+  <link rel="stylesheet" href="../css/dev.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+</head>
+<body class="dev">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a href="#home" class="nav-logo">Gerald<span>.</span></a>
+    <nav id="nav-menu" class="nav-links" aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Computer Engineering student</p>
+        <h1 class="hero-title">Hi, I’m <span>Gerald Diras.</span></h1>
+        <p class="hero-tagline">I’m in my 3rd year at Tanauan City College in Batangas, learning to build for both web and hardware.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="../output/pdf/Gerald-Diras-CV.pdf" download="Gerald-Diras-CV.pdf">Download CV</a>
+          <a class="btn btn-ghost" href="https://github.com/gdiras09-wq" target="_blank" rel="noopener">GitHub<span class="arr" aria-hidden="true"> ↗</span></a>
+          <a class="btn btn-ghost" href="mailto:gdiras09@gmail.com">Email me</a>
+        </div>
+        <p class="hero-ojt">Looking for a web development OJT where I can work on real systems and learn from a team.</p>
+      </div>
+
+      <div class="lanyard-stage" id="lanyard-stage">
+        <div class="lanyard-glow" aria-hidden="true"></div>
+        <svg class="lace" id="lace" aria-hidden="true">
+          <defs><path id="lace-path" /></defs>
+          <use href="#lace-path" class="lace-edge" />
+          <use href="#lace-path" class="lace-body" />
+          <use href="#lace-path" class="lace-stitch" />
+          <text class="lace-lettering" dy="3"><textPath href="#lace-path" startOffset="20">GERALD DIRAS · CREATE &amp; EXPLORE · GERALD DIRAS ·</textPath></text>
+        </svg>
+        <div class="lanyard" id="lanyard">
+          <div class="lanyard-clip" aria-hidden="true"></div>
+          <button class="id-card" id="id-card" type="button">
+            <span class="id-hole" aria-hidden="true"></span>
+            <span class="id-topline" aria-hidden="true"><span>GD / PORTFOLIO</span><span>2026</span></span>
+            <img src="../assets/gerald-profile.jpg" alt="Photo ID:" width="960" height="1280" draggable="false" />
+            <span class="id-overlay" aria-hidden="true"></span>
+            <span class="id-caption"><span class="id-script" aria-hidden="true">Gerald.</span><span class="id-name">GERALD DIRAS</span><span class="id-role">COMPUTER ENGINEERING STUDENT</span></span>
+            <span class="id-bottom"><span><span class="status-dot"></span> BATANGAS, PH</span><span aria-hidden="true">✦</span></span>
+            <span class="sr-only">Drag to swing or stretch, or use the arrow keys.</span>
+          </button>
+        </div>
+        <p class="lanyard-hint"><span aria-hidden="true">↔</span> Go on, pull it</p>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <p class="section-eyebrow">Thesis project · Sole developer</p>
+        <h2 class="section-title">SmartQR <span>Ordering</span></h2>
+        <p class="section-intro">An ordering system made for Boybis Lomi House &amp; Eatery. Customers scan a table QR code, browse the menu and order. The cashier and kitchen follow the same order on their own screens.</p>
+
+        <div class="shots" id="shots" role="region" aria-label="SmartQR screenshots" tabindex="0">
+          <figure class="shot-customer">
+            <a href="../assets/smartqr-customer.png" target="_blank" rel="noopener"><img class="shot" src="../assets/smartqr-customer.webp" alt="Order status on a phone: order #0004 for Table 8, paid at the counter and now being prepared" width="780" height="1736" loading="lazy" /><span class="sr-only">. Open the customer screenshot full size in a new tab</span></a>
+            <figcaption><strong>Customer</strong> Menu, cart and order tracking</figcaption>
+          </figure>
+          <figure class="shot-cashier">
+            <a href="../assets/smartqr-cashier.png" target="_blank" rel="noopener"><img class="shot" src="../assets/smartqr-cashier.webp" alt="Cashier order list with seven orders: one waiting for cash, others queued, preparing, ready or completed" width="1440" height="900" loading="lazy" /><span class="sr-only">. Open the cashier screenshot full size in a new tab</span></a>
+            <figcaption><strong>Cashier</strong> Incoming orders and payment</figcaption>
+          </figure>
+          <figure class="shot-kitchen">
+            <a href="../assets/smartqr-kitchen.png" target="_blank" rel="noopener"><img class="shot" src="../assets/smartqr-kitchen.webp" alt="Kitchen display with five paid orders as cards: one ready, two preparing and two queued" width="1440" height="900" loading="lazy" /><span class="sr-only">. Open the kitchen screenshot full size in a new tab</span></a>
+            <figcaption><strong>Kitchen</strong> Paid orders to prepare</figcaption>
+          </figure>
+        </div>
+        <p class="shots-note">Sample data, not real orders. Order #0004 appears on all three screens. Select a screenshot to see it full size.</p>
+        <p class="shots-hint" aria-hidden="true">Swipe to see all three →</p>
+
+        <div class="demo">
+          <h3 id="demo-title">Demo: one order, start to finish</h3>
+          <video controls playsinline preload="none" poster="../assets/smartqr-demo-poster.webp" width="1920" height="1080" aria-labelledby="demo-title" aria-describedby="demo-note">
+            <source src="../assets/smartqr-demo.mp4" type="video/mp4" />
+            <a href="../assets/smartqr-demo.mp4">Download the demo video</a>
+          </video>
+          <p id="demo-note" class="demo-note">40 seconds, no sound. Uses sample data, not a real order.</p>
+          <details>
+            <summary>Read what happens in the video</summary>
+            <ol>
+              <li>The customer places order #0005 and chooses cash.</li>
+              <li>The cashier confirms the cash payment.</li>
+              <li>The kitchen marks the order Preparing, then Ready.</li>
+              <li>The customer’s order tracker shows Ready.</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="case">
+          <div class="case-row reveal">
+            <h3>Problem</h3>
+            <p>Customers, cashiers and kitchen staff all need to know where an order is as it moves between them.</p>
+          </div>
+
+          <div class="case-row reveal">
+            <h3>How it works</h3>
+            <figure class="flow">
+              <ol>
+                <li><strong>Customer</strong> Scans the table QR code and places an order</li>
+                <li><strong>Cashier</strong> Sees the order and confirms a cash payment</li>
+                <li><strong>Kitchen</strong> Gets the paid order, then marks it preparing and ready</li>
+              </ol>
+              <p class="flow-server"><strong>One shared server</strong> Node.js and Express run the app. Socket.IO sends live updates. SQLite stores the orders.</p>
+              <figcaption>All three screens connect to the same server, so each status change also reaches the customer’s order tracker.</figcaption>
+            </figure>
+          </div>
+
+          <div class="case-row reveal">
+            <h3>Hardest part</h3>
+            <p>Testing was the hardest part. The system has to be accurate, because its goal is to make work easier for the Boybis staff and make ordering faster.</p>
+          </div>
+        </div>
+
+        <ul class="card-tags" aria-label="Technologies used in SmartQR">
+          <li>JavaScript</li><li>Node.js</li><li>Express</li><li>Socket.IO</li><li>SQLite</li>
+        </ul>
+      </div>
+
+      <div class="container more">
+        <h2 class="section-title">More <span>projects</span></h2>
+        <div class="projects-grid">
+          <article class="card reveal">
+            <div class="card-media" style="--hue: 210">
+              <img src="../assets/magpie.png" alt="Magpie answering a question about noise-cancelling headphones, with numbered links to its sources" width="1440" height="900" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Magpie</h3>
+              <p class="project-context">Personal project · Built with AI assistance</p>
+              <p>Ask a question and Magpie searches the web, then answers with numbered sources you can open and check.</p>
+              <p>I set the idea, features and direction, and tested it as I used it. The code was written with Claude Code, an AI coding tool.</p>
+              <ul class="card-tags" aria-label="Technologies used in Magpie"><li>Next.js</li><li>React</li><li>TypeScript</li><li>SQLite</li><li>AI APIs</li></ul>
+              <a class="card-link" href="../assets/magpie.png" target="_blank" rel="noopener">View Magpie screenshot<span class="arr"> ↗</span></a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-media" style="--hue: 45">
+              <img src="../assets/kape-sinta.png" alt="Kape Sinta café menu featuring an iced Barako Latte" width="1440" height="900" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <h3>Kape Sinta</h3>
+              <p class="project-context">Concept project · Interactive café menu</p>
+              <p>A mobile pickup menu for a Batangas café concept. Browse drinks, choose a size and sweetness level, and see the total before picking a time.</p>
+              <p>Drink images are AI-generated. No real orders or payments.</p>
+              <ul class="card-tags" aria-label="Technologies used in Kape Sinta"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li></ul>
+              <a class="card-link" href="../demos/kape-sinta/index.html">Try the Kape Sinta menu<span class="arr"> ↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skill-groups">
+          <div class="skills-group reveal">
+            <h3>Used in projects</h3>
+            <ul>
+              <li><img src="../assets/icons/html5.svg" alt="" width="28" height="28" loading="lazy" />HTML</li>
+              <li><img src="../assets/icons/css3.svg" alt="" width="28" height="28" loading="lazy" />CSS</li>
+              <li><img src="../assets/icons/javascript.svg" alt="" width="28" height="28" loading="lazy" />JavaScript</li>
+              <li><img src="../assets/icons/nodejs.svg" alt="" width="28" height="28" loading="lazy" />Node.js</li>
+              <li><img class="tech-icon-mono" src="../assets/icons/express.svg" alt="" width="28" height="28" loading="lazy" />Express</li>
+              <li><img class="tech-icon-mono" src="../assets/icons/socketio.svg" alt="" width="28" height="28" loading="lazy" />Socket.IO</li>
+              <li><img src="../assets/icons/sqlite.svg" alt="" width="28" height="28" loading="lazy" />SQLite</li>
+            </ul>
+          </div>
+          <div class="skills-group reveal">
+            <h3>Learning</h3>
+            <ul>
+              <li><img src="../assets/icons/python.svg" alt="" width="28" height="28" loading="lazy" />Python</li>
+              <li><img src="../assets/icons/react.svg" alt="" width="28" height="28" loading="lazy" />React</li>
+              <li><img src="../assets/icons/typescript.svg" alt="" width="28" height="28" loading="lazy" />TypeScript</li>
+              <li><img src="../assets/icons/arduino.svg" alt="" width="28" height="28" loading="lazy" />Arduino</li>
+              <li><img src="../assets/icons/cpu.svg" alt="" width="28" height="28" loading="lazy" />Embedded systems</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container about">
+        <h2 class="section-title">About</h2>
+        <div class="about-copy">
+          <p>I’m interested in web development, embedded systems, Arduino and IoT. My course covers both hardware and software, from microprocessors to computer networks.</p>
+          <p>Outside class, I make websites for small businesses. Right now I’m learning Python, React and TypeScript.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container container-narrow">
+        <h2 class="section-title">Contact</h2>
+        <p class="contact-intro">Email me at <a class="contact-email" href="mailto:gdiras09@gmail.com">gdiras09@gmail.com</a>.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:gdiras09@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/gdiras09-wq" target="_blank" rel="noopener">GitHub<span class="arr" aria-hidden="true"> ↗</span></a>
+          <a class="btn btn-ghost" href="../output/pdf/Gerald-Diras-CV.pdf" download="Gerald-Diras-CV.pdf">Download CV</a>
+        </div>
+        <p class="freelance-line">Need a website for your business? <a href="../index.html">See my freelance page</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Gerald Diras<span class="footer-divider">/</span> Computer Engineering student · Batangas, Philippines</p>
+    </div>
+  </footer>
+
+  <script src="../js/dev.js"></script>
+  <script src="../js/lanyard.js"></script>
+</body>
+</html>

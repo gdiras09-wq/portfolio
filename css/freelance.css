@@ -80,6 +80,8 @@
 .frame-foot{justify-content:space-between;gap:4px;font:600 16px var(--font-display);color:var(--text)}
 .frame-foot span{font-size:13px}
 .showcase:hover .frame-foot span,.hero-note a:hover{text-decoration:underline}
+.magpie-shot{background:#10202e}
+.magpie-shot img{object-position:80% top}
 .portfolio-slider{min-width:0;width:100%}
 .showcase[hidden]{display:none}
 .showcase:focus-visible,.slide-controls button:focus-visible{outline:2px solid #8ce9e4;outline-offset:3px}
@@ -89,7 +91,7 @@
 .slide-controls button:hover{background:#343453}
 .slide-controls [aria-pressed]::before{content:"";width:8px;height:8px;background:#827da0;border-radius:8px}
 .slide-controls [aria-pressed=true]::before{width:24px;background:var(--gradient)}
-#smartqr{scroll-margin-top:calc(var(--nav-h) + 24px)}
+#smartqr,#magpie{scroll-margin-top:calc(var(--nav-h) + 24px)}
 @media(prefers-reduced-motion:no-preference){
  .showcase:not([hidden]){animation:project-in .28s ease-out}
  @keyframes project-in{from{opacity:.4;transform:translateX(var(--shift,0px))}}
@@ -102,7 +104,9 @@
 .profile li{margin-bottom:10px}
 .profile li::marker{color:#baa7ff}
 .profile strong{color:var(--text)}
-.profile .lanyard-stage{height:510px;margin:0;overflow:clip;align-self:center}
+/* The lace starts at the top edge; the sides and bottom stay open for a pulled or swinging card */
+.profile .lanyard-stage{height:510px;margin:0;clip-path:inset(0 -50vw -50px);align-self:center}
+:has(> .profile){overflow-x:clip}
 .profile .lanyard-hint{top:auto;bottom:8px}
 #skills{padding-block:10px}
 .toolbox summary{text-align:center;color:#b7afff;cursor:pointer;padding:16px}
@@ -123,3 +127,5 @@
  .profile .lanyard-stage{height:440px}
  .frame-top{font-size:10px}
 }
+.footer-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#smartqr .card-media img{object-fit:contain;background:#080518}

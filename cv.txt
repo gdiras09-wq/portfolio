@@ -4,30 +4,52 @@ Email: gdiras09@gmail.com
 GitHub: https://github.com/gdiras09-wq
 
 PROFILE
-Third-year Computer Engineering student at Tanauan City College, with
-expected graduation in 2027. Independently built a QR ordering system
-for a thesis project and a cafe pickup demo for my portfolio.
-Interests include web development, embedded systems, Arduino, and IoT.
+Third-year Computer Engineering student at Tanauan City College,
+expected to graduate in 2028. Built a QR ordering system for a
+restaurant as a thesis project, plus web demos for my portfolio.
+Interested in OJT in web development. Also interested in embedded
+systems, Arduino, and IoT.
 
 EDUCATION
 Tanauan City College
-Computer Engineering | Third year | Expected graduation: 2027
+Computer Engineering | Third year | Expected graduation: 2028
 
 SELECTED PROJECTS
 SmartQR Ordering | Thesis project | Sole developer
-- Independently built customer, cashier, and kitchen interfaces.
-- Features table QR codes, menu browsing, cart and checkout, payment
-  workflows, and live order tracking.
+- Built for Boybis Lomi House & Eatery, with the goal of making
+  ordering faster and easier for its staff.
+- Built the customer, cashier, and kitchen screens, with live order
+  updates between them using Socket.IO.
+- Customers scan a table QR code, browse the menu, order from a cart,
+  and track the order live.
+- Handles cash payment at the counter: the cashier confirms the cash
+  before the order goes to the kitchen.
+- Tested the order flow across the three screens. Making it accurate
+  was the hardest part.
 - Technologies: JavaScript, Node.js, Express, Socket.IO, SQLite.
-- Source: https://github.com/gdiras09-wq/SmartQR-Ordering
 
-Kape Sinta | Interactive cafe menu | Portfolio concept
-- Built a responsive menu with coffee and non-coffee filters.
-- Implemented drink options, quantity controls and live price updates.
-- Created a pickup preview with sample orders and no payment processing.
+Kape Sinta | Cafe pickup menu | Concept demo
+- Built a responsive menu with drink filters, size and sweetness
+  options, live prices, and a pickup time. No real orders or payments.
 - Technologies: HTML, CSS, JavaScript, SVG.
+
+Tribea Flower Studio | Flower shop storefront | Demo
+- Built a storefront where shoppers browse by occasion, save favorites,
+  and compare bouquet sizes and prices. Sample products, no real orders.
+- Technologies: JavaScript, CSS.
+
+Luma Dental Studio | Appointment booking | Demo for a fictional clinic
+- Built a booking flow to choose a service, pick a time, and review the
+  visit before confirming. No real reservations.
+- Technologies: JavaScript.
+
+Magpie | AI research app | Personal project built with AI assistance
+- Web app that searches the web and answers with numbered sources.
+- My part: the idea, features, direction, and testing. The code was
+  written with Claude Code, an AI coding tool.
 
 TECHNOLOGIES
 Project experience: HTML, CSS, JavaScript, Node.js, Express, Socket.IO,
 SQLite, Canvas.
+
 Currently learning: Python, React, TypeScript, Arduino, embedded systems.

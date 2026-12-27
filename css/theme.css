@@ -1,0 +1,131 @@
+/* Forest theme: dark green with soft orange. Loaded last on index.html and dev/index.html.
+   Colors, fonts, borders and corners only; layout and sizes stay in the other stylesheets. */
+:root {
+  --bg: #10211a; --panel: #182d24; --line: #30483c; --field: #0c1a14; --field-line: #738b7e;
+  --text: #ecebe2; --text-muted: #b4c1b7;
+  --accent: #f2c49b; --on-accent: #10211a; --accent-hover: #f9d9bb;
+  --id-bg: #ecebe2; --id-fg: #10211a; --strap: #f2c49b; --strap-edge: #b98d66; --strap-fg: #10211a;
+  --font-display: 'Bricolage Grotesque', sans-serif; --font-body: 'Figtree', sans-serif;
+  --ls-body: .22px; --ws-body: .5px;
+  --r-card: 14px; --r-btn: 999px; --r-tag: 999px;
+  /* names used by the older stylesheets */
+  --accent-2: var(--accent); --bg-soft: var(--panel); --surface: var(--panel); --border: var(--line); --gradient: none;
+  color-scheme: dark;
+}
+
+:root .arr,
+:root .lanyard-hint span { display: none; }
+/* Same button widths and link wrapping as before, without the arrow */
+:root .btn .lbl { padding-inline: 8px; }
+:root .btn:has(> .arr) { padding-inline: 31px; }
+:root .card-link .arr { display: inline; visibility: hidden; }
+
+/* No glows, rings, gradients or glass */
+:root .hero::before,
+:root .section::before,
+:root .lanyard-stage::before,
+:root .card-media::before,
+:root .id-card::after { content: none; }
+:root .lanyard-glow { display: none; }
+:root #about { background: none; }
+:root .nav { background: var(--bg); backdrop-filter: none; border-bottom-color: var(--line); }
+:root .section { border-top-color: var(--line); }
+:root ::selection { background: var(--accent); color: var(--on-accent); }
+:root :focus-visible,
+:root .showcase:focus-visible,
+:root .slide-controls button:focus-visible { outline-color: var(--accent); }
+
+/* Optical spacing that keeps line breaks where the original font had them */
+:root body { letter-spacing: var(--ls-body); word-spacing: var(--ws-body); }
+:root .offers strong { line-height: 43px; }
+:root .hero-title { letter-spacing: -.045em; }
+:root :is(.section-title, .offers h3, .card-body h3) { letter-spacing: -.025em; }
+
+@media (max-width: 640px) {
+  :root .nav-links { background: var(--panel); }
+  :root { --ws-body: 1.3px; }
+}
+
+/* Navigation */
+:root .nav-links a:hover,
+:root .nav-links a.active { color: var(--text); }
+:root .nav-links a.active { background: none; box-shadow: none; text-decoration: underline var(--accent) 2px; text-underline-offset: 8px; }
+:root .nav-links a:last-child { color: var(--accent); }
+
+/* Headings: flat colour, accent only in the hero */
+:root .hero-title span { background: none; color: var(--accent); }
+:root .section-title span { background: none; color: inherit; }
+
+/* Small labels: normal font, sentence case, quiet */
+:root :is(.hero-eyebrow, .section-eyebrow, .offers b, .spotlight b) { font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 19px; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+:root .hero-eyebrow::before { content: none; }
+:root .frame-top { font-family: var(--font-body); }
+:root .frame-top i { background: var(--line); box-shadow: 13px 0 var(--line), 26px 0 var(--line); }
+:root .hero-scroll { color: var(--text-muted); letter-spacing: .3px; }
+:root .hero-scroll span:first-child { text-transform: lowercase; }
+:root .hero-scroll span:first-child::first-letter { text-transform: uppercase; }
+:root .lanyard-hint { letter-spacing: 0; }
+:root .status-dot { background: var(--accent); box-shadow: none; }
+
+/* Buttons, links, tags */
+:root .btn { border-radius: var(--r-btn); box-shadow: none; }
+:root .btn-primary { background: var(--accent); color: var(--on-accent); }
+:root .btn-primary:hover { background: var(--accent-hover); }
+:root .btn-ghost,
+:root .brief .btn-ghost { background: transparent; border-color: var(--field-line); color: var(--text); }
+:root .btn-ghost:hover { background: transparent; border-color: var(--text); }
+:root :is(.hero-note a, .frame-foot span, #estimate) { color: var(--accent); }
+:root .card-tags span { background: none; border-color: var(--line); border-radius: var(--r-tag); color: var(--text-muted); }
+
+/* Carousel */
+:root .showcase { background: var(--panel); border-color: var(--line); border-radius: var(--r-card); box-shadow: none; }
+:root .slide-controls button:not([aria-pressed]) { background: transparent; border-color: var(--field-line); border-radius: var(--r-btn); }
+:root .slide-controls button:hover { background: var(--line); }
+:root .slide-controls [aria-pressed]::before { background: var(--field-line); }
+:root .slide-controls [aria-pressed="true"]::before { background: var(--accent); }
+
+/* Cards */
+:root :is(.offers article, .spotlight, .brief, .card) { background: var(--panel); border-color: var(--line); border-radius: var(--r-card); }
+:root .card:hover { border-color: var(--field-line); box-shadow: none; }
+:root .card-media { background: var(--panel); }
+:root .offers strong { color: var(--text); }
+:root .card-body .project-context { color: var(--text); }
+:root .profile li::marker { color: var(--text-muted); }
+
+/* ID card and strap: solid blocks around the photo */
+:root .lace { filter: none; }
+:root .lace-edge { stroke: var(--strap-edge); }
+:root .lace-body { stroke: var(--strap); }
+:root .lace-stitch { stroke: none; }
+:root .lace-lettering { fill: var(--strap-fg); font-family: var(--font-body); letter-spacing: 1px; }
+:root .lanyard-clip { background: #3b3b3b; border-color: #9a9a98; box-shadow: none; }
+:root .id-card { background: var(--id-bg); border-color: var(--strap-edge); border-radius: var(--r-card); box-shadow: 0 10px 18px #00000038; color: var(--id-fg); }
+:root .id-card img { inset: 40px 0 auto; height: calc(100% - 162px); padding: 0 13%; background: #fff; object-position: 50% 36%; filter: none; }
+:root .id-overlay { display: none; }
+:root .id-hole { background: var(--bg); box-shadow: none; }
+:root :is(.id-topline, .id-role, .id-bottom, .id-bottom > span:last-child) { color: var(--id-fg); }
+:root .id-bottom { border-top-color: currentColor; }
+:root .id-bottom .status-dot { background: currentColor; }
+:root .id-bottom > span:last-child { visibility: hidden; }
+:root .id-script { font-family: var(--font-display); font-style: normal; font-weight: 700; line-height: 1; transform: none; text-shadow: none; }
+:root .id-caption { bottom: 47px; }
+
+/* Skills */
+:root .toolbox summary { color: var(--text); }
+:root .skill-filter { background: transparent; border-color: var(--field-line); border-radius: var(--r-btn); }
+:root .skill-filter:hover { background: var(--line); color: var(--text); }
+:root .skill-filter.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: none; }
+:root .technology { background: var(--panel); border-color: var(--line); border-radius: var(--r-card); }
+:root .technology:hover { border-color: var(--field-line); }
+:root .technology .skill-level,
+:root .technology .skill-level.learning { color: var(--text-muted); }
+
+:root img[src$="sqlite.svg"] { padding: 3px; background: #fff; border-radius: 4px; }
+
+/* Form and footer */
+:root .brief :is(select, input, textarea) { background: var(--field); border-color: var(--field-line); border-radius: 10px; color: var(--text); color-scheme: inherit; }
+:root .brief ::placeholder { color: var(--text-muted); opacity: 1; }
+:root .footer { color: var(--text-muted); }
+
+/* Text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
