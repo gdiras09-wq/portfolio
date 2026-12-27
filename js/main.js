@@ -8,18 +8,44 @@
   const controls = slider.querySelector('.slide-controls');
   const dots = controls.querySelectorAll('[aria-pressed]');
   let current = 0;
+  let shown = 0;
+  // Hidden slides are loading="lazy", so the browser waits until they are switched to eager.
+  function loadSlide(index) {
+    const image = slides[(index + slides.length) % slides.length].querySelector('img');
+    image.loading = 'eager';
+    return image;
+  }
+  function loadNeighbours() {
+    loadSlide(current + 1);
+    loadSlide(current - 1);
+  }
+  function reveal() {
+    if (shown === current) return;
+    const refocus = document.activeElement === slides[shown];
+    slides[shown].hidden = true;
+    shown = current;
+    slides[shown].hidden = false;
+    if (refocus) slides[shown].focus({preventScroll:true});
+  }
   function showProject(index) {
     const next = (index + slides.length) % slides.length;
     if (next === current) return;
-    const refocus = document.activeElement === slides[current];
     slider.style.setProperty('--shift', index > current ? '14px' : '-14px');
-    slides[current].hidden = true;
     dots[current].setAttribute('aria-pressed', 'false');
     current = next;
-    slides[current].hidden = false;
     dots[current].setAttribute('aria-pressed', 'true');
-    if (refocus) slides[current].focus({preventScroll:true});
+    const image = loadSlide(next);
+    loadNeighbours();
+    if (image.complete && image.naturalWidth) return reveal();
+    // Keep the old slide up until the new picture is ready, but never longer than 4 seconds.
+    const revealIfCurrent = () => { if (current === next) reveal(); };
+    image.decode().then(revealIfCurrent, revealIfCurrent);
+    setTimeout(revealIfCurrent, 4000);
   }
+  if (document.readyState === 'complete') loadSlide(1);
+  else window.addEventListener('load', () => loadSlide(1), {once:true});
+  ['pointerenter', 'touchstart', 'focusin'].forEach(type =>
+    slider.addEventListener(type, loadNeighbours, {once:true, passive:true}));
   controls.hidden = false;
   controls.firstElementChild.onclick = () => showProject(current - 1);
   controls.lastElementChild.onclick = () => showProject(current + 1);
