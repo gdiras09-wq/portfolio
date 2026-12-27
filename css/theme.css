@@ -129,3 +129,17 @@
 
 /* Text for screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Messenger links (main page) */
+.hero-chat a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; margin-inline: -8px; color: var(--accent); font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.hero-chat a:focus-visible { outline-offset: -3px; }
+.hero-chat { margin-bottom: -44px; }
+.contact-chat { text-align: center; }
+.contact-chat p { margin-top: 12px; color: var(--text-muted); font-size: 16px; }
+.contact-or { display: flex; align-items: center; gap: 16px; margin: 32px 0 24px; color: var(--text-muted); font-size: 14px; }
+.contact-or::before,
+.contact-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+@media (max-width: 640px) {
+  .hero-chat { margin-bottom: -16px; text-align: center; }
+  .contact-chat .btn { width: 100%; }
+}
