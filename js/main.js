@@ -1,7 +1,9 @@
 (function () {
   'use strict';
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const year = new Date().getFullYear();
+  document.getElementById('year').textContent = year;
+  document.getElementById('id-year').textContent = year;
 
   const slider = document.querySelector('.portfolio-slider');
   const slides = slider.querySelectorAll('.showcase');

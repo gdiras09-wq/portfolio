@@ -2,7 +2,9 @@
 (function () {
   'use strict';
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const year = new Date().getFullYear();
+  document.getElementById('year').textContent = year;
+  document.getElementById('id-year').textContent = year;
 
   /* Mobile menu (same behaviour as main.js) */
   const toggle = document.getElementById('nav-toggle');

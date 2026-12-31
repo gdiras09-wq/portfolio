@@ -50,7 +50,9 @@ function details(p){
 }
 function saveBag(){
  write('tribea.bag',bag);
- $('#count').textContent=bag.reduce((sum,l)=>sum+l.qty,0);
+ const items=bag.reduce((sum,l)=>sum+l.qty,0);
+ $('#count').textContent=items;
+ $('.tools [data-action=cart]').setAttribute('aria-label','Shopping bag, '+items+(items===1?' item':' items'));
  ;
 }
 const lineTotal=l=>product(l.id).prices[l.size]*l.qty;

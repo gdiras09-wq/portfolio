@@ -61,10 +61,13 @@ pdf = fitz.open(out)
 assert len(pdf) == 1, f'CV should be one page, got {len(pdf)}'
 text = ' '.join(''.join(page.get_text() for page in pdf).split())
 for value in ['gdiras09@gmail.com', 'Tanauan City College', '2028', 'Sole developer', 'Boybis Lomi House', 'Kape Sinta',
-              'Tribea', 'Luma Dental Studio', 'Magpie', 'Claude Code', 'OJT in web development']:
+              'Tribea', 'Luma Dental Studio', 'Magpie', 'Claude Code', 'OJT in web development',
+              'Portfolio: https://gdiras09-wq.github.io/portfolio/dev/']:
     assert value in text, f'Missing CV content: {value}'
 for value in ['2027', 'SmartQR-Ordering']:
     assert value not in text, f'Outdated CV content: {value}'
+links = [link.get('uri') for link in pdf[0].get_links()]
+assert 'https://gdiras09-wq.github.io/portfolio/dev/' in links, f'Missing portfolio link: {links}'
 qa = ROOT / 'tmp/pdfs'
 qa.mkdir(parents=True, exist_ok=True)
 pdf[0].get_pixmap(matrix=fitz.Matrix(1.5, 1.5)).save(qa / 'cv-preview.png')
