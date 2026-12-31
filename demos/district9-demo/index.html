@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Recipe Costing &amp; Pricing — sample demo (The district9 Resto Cafe)</title>
+<style>
+  :root {
+    --bg: #f5efe4;
+    --paper: #fffdf8;
+    --ink: #2a211c;
+    --muted: #6b5b4f;
+    --line: #e2d7c6;
+    --line-strong: #c9b9a3;
+    --accent: #a8391c;
+    --accent-dark: #7f2a14;
+    --accent-soft: #f7e3d6;
+    --ok-ink: #14573b;
+    --ok-bg: #dff1e6;
+    --warn-ink: #7a4700;
+    --warn-bg: #fdecc9;
+    --bad-ink: #8c1c12;
+    --bad-bg: #f9dfda;
+    --radius: 14px;
+    --shadow: 0 1px 0 rgba(42, 33, 28, .04), 0 8px 22px -14px rgba(42, 33, 28, .25);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  p { margin: 0; }
+  button, input, select { font: inherit; color: inherit; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .topbar {
+    background: var(--ink); color: #fff7ec;
+    font-size: 13px; letter-spacing: .03em;
+    padding: 9px 16px; text-align: center;
+  }
+  .topbar strong { color: #ffc98a; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 18px 16px 36px; }
+  .hero { display: grid; gap: 14px; padding: 8px 0 16px; }
+  .kicker {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--accent-dark); margin-bottom: 6px;
+  }
+  .hero h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.08; }
+  .hero .sub { color: var(--muted); margin-top: 8px; max-width: 56ch; }
+  .demo-card {
+    background: var(--accent-soft); border: 1px solid #e8c3ad; border-radius: var(--radius);
+    padding: 12px 14px; font-size: 13.5px; color: #58230f;
+  }
+  .demo-card strong { display: block; color: var(--accent-dark); margin-bottom: 2px; }
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    border-bottom: 1px solid var(--line); margin-bottom: 18px;
+  }
+  .tab {
+    appearance: none; border: 0; background: transparent; cursor: pointer;
+    padding: 10px 14px; font-weight: 650; font-size: 14.5px; color: var(--muted);
+    border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0;
+  }
+  .tab:hover { color: var(--ink); background: rgba(42, 33, 28, .04); }
+  .tab[aria-selected="true"] { color: var(--accent-dark); border-bottom-color: var(--accent); }
+  .tab .count {
+    display: inline-block; min-width: 22px; text-align: center; margin-left: 6px;
+    font-size: 12px; background: rgba(42, 33, 28, .08); border-radius: 999px; padding: 0 6px;
+  }
+  .tab[aria-selected="true"] .count { background: var(--accent-soft); }
+  .panel { padding-bottom: 10px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .panel-head h2 { font-size: 23px; }
+  .panel-head p { color: var(--muted); font-size: 14px; margin-top: 3px; max-width: 64ch; }
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px; margin-bottom: 16px;
+  }
+  .card h3 { font-size: 17px; margin-bottom: 4px; }
+  .card .hint { color: var(--muted); font-size: 13.5px; margin-bottom: 10px; }
+  /* Forms */
+  .form-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field label { font-size: 13px; font-weight: 650; color: var(--muted); }
+  .input, select.input {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px;
+    background: #fff; min-height: 44px;
+  }
+  .input:focus-visible, .btn:focus-visible, .tab:focus-visible, .icon-btn:focus-visible, select:focus-visible {
+    outline: 3px solid #2f6fb0; outline-offset: 2px;
+  }
+  .input-unit { display: flex; gap: 8px; }
+  .input-unit .input { flex: 1; min-width: 0; }
+  .input-unit select { width: 92px; }
+  .actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    appearance: none; cursor: pointer; border-radius: 10px; font-weight: 650; font-size: 14.5px;
+    padding: 10px 16px; min-height: 44px; border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  }
+  .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn.secondary { background: #fff; color: var(--ink); border-color: var(--line-strong); }
+  .btn.secondary:hover { background: #f8f2e7; }
+  .btn.ghost { background: transparent; color: var(--accent-dark); border-color: transparent; padding: 8px 10px; min-height: 40px; }
+  .btn.ghost:hover { background: var(--accent-soft); }
+  .btn.small { padding: 7px 12px; min-height: 38px; font-size: 13.5px; }
+  .btn.danger-armed, .btn.small.danger-armed { background: var(--bad-ink); border-color: var(--bad-ink); color: #fff; }
+  .icon-btn {
+    appearance: none; background: #fff; border: 1px solid var(--line-strong); border-radius: 8px;
+    width: 40px; height: 40px; font-size: 20px; line-height: 1; cursor: pointer; color: var(--muted); flex: none;
+  }
+  .icon-btn:hover { color: var(--bad-ink); border-color: var(--bad-ink); }
+  .msg { min-height: 22px; margin-top: 10px; font-size: 14px; font-weight: 600; }
+  .msg.err { color: var(--bad-ink); }
+  .msg.ok { color: var(--ok-ink); }
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  caption { text-align: left; color: var(--muted); font-size: 13px; padding-bottom: 6px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.actions { text-align: right; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .ing-name { font-weight: 650; }
+  .subline { display: block; color: var(--muted); font-size: 12.5px; }
+  .badge {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .02em;
+    padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+  }
+  .badge.ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad-ink); }
+  .muted { color: var(--muted); }
+  .empty { padding: 18px 10px; color: var(--muted); text-align: center; font-size: 14.5px; }
+  /* Tiles */
+  .tiles { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }
+  .tile {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+  }
+  .tile .label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  .tile .value { font-family: Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1.15; margin-top: 2px; }
+  .tile.bad .value { color: var(--bad-ink); }
+  .target-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+  .target-row .field { max-width: 190px; }
+  /* Dish list + editor */
+  .dish-list { display: grid; gap: 10px; }
+  .dish-card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    display: grid; gap: 8px;
+  }
+  .dish-card .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .dish-card h3 { font-size: 17px; }
+  .dish-meta { color: var(--muted); font-size: 13.5px; }
+  .dish-stats { display: flex; gap: 8px 16px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+  .dish-stats strong { font-variant-numeric: tabular-nums; }
+  .editor { background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .editor h3 { margin-bottom: 10px; }
+  .editor .form-grid { grid-template-columns: 1fr; }
+  .lines { margin-top: 14px; }
+  .lines h4 { margin: 0 0 8px; font-size: 14px; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+  .line-row { display: grid; grid-template-columns: 1fr 118px 40px; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .line-row .input { padding: 9px 10px; }
+  .qty-wrap { display: flex; align-items: center; gap: 4px; }
+  .qty-wrap .input { width: 100%; min-width: 0; }
+  .line-unit { font-size: 13px; color: var(--muted); min-width: 22px; }
+  .ed-totals {
+    display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; padding: 10px 12px;
+    background: #f8f2e7; border-radius: 10px; font-size: 14px;
+  }
+  .ed-totals strong { font-variant-numeric: tabular-nums; }
+  .editor-foot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .reset-zone { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .whatif-out { margin-top: 12px; }
+  .whatif-note { font-size: 14px; color: var(--muted); }
+  .whatif-note strong { color: var(--ink); }
+  footer {
+    max-width: 1060px; margin: 0 auto; padding: 18px 16px 30px; color: var(--muted);
+    font-size: 13px; border-top: 1px solid var(--line);
+  }
+  footer p { margin-bottom: 4px; }
+  footer strong { color: var(--ink); }
+  footer a { color: var(--accent-dark); }
+  @media (min-width: 720px) {
+    .hero { grid-template-columns: 1.35fr 1fr; align-items: end; gap: 24px; padding-top: 14px; }
+    .form-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; align-items: end; }
+    .form-grid.editor-grid { grid-template-columns: 1.6fr 0.7fr 0.9fr; }
+    .dish-list { gap: 12px; }
+  }
+  @media (max-width: 640px) {
+    .tiles { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .tile { padding: 10px 8px; }
+    .tile .value { font-size: 21px; }
+    .line-row { grid-template-columns: 1fr 104px 40px; }
+    table.stack, table.stack thead, table.stack tbody, table.stack tr, table.stack td { display: block; }
+    table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    table.stack tr { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; background: #fff; }
+    table.stack td { border: 0; padding: 4px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: right; }
+    table.stack td::before { content: attr(data-label); font-weight: 650; color: var(--muted); font-size: 12.5px; text-align: left; flex: none; }
+    table.stack td.actions { justify-content: flex-end; padding-top: 8px; }
+    table.stack td.actions::before { content: none; }
+    table.stack td.num { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn, .tab, .icon-btn { transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+  }
+  @media print {
+    body { background: #fff; }
+    .topbar, .tabs, .hero .kicker, .hero .sub, .demo-card, .btn, .reset-zone, .whatif, .panel-head p, .editor { display: none !important; }
+    .panel:not(#panel-menu) { display: none !important; }
+    .card, .tile { box-shadow: none; }
+    footer { border-top: 1px solid #999; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">Sample demo &middot; <strong>not an official site</strong> &middot; data is saved only on this device</header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="kicker">Sample demo &middot; private</span>
+      <h1>Recipe Costing &amp; Pricing</h1>
+      <p class="sub">Ingredient prices &rarr; cost per serving &rarr; suggested menu price. Kapag tumaas ang presyo ng ingredients, isang update lang at makikita agad kung aling dishes ang apektado.</p>
+    </div>
+    <div class="demo-card">
+      <strong>Demo prepared for The district9 Resto Cafe &mdash; not an official site.</strong>
+      Sample ingredients and dishes lang po ang laman (12 ingredients, 6 dishes) &mdash; hindi po ito ang totoong menu o presyo ng restaurant. Palitan lang ang mga ito ng inyong recipes.
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" id="tab-ing" aria-controls="panel-ing" aria-selected="true">Ingredients <span class="count" id="cntIng">0</span></button>
+    <button class="tab" role="tab" id="tab-dish" aria-controls="panel-dish" aria-selected="false" tabindex="-1">Dishes <span class="count" id="cntDish">0</span></button>
+    <button class="tab" role="tab" id="tab-menu" aria-controls="panel-menu" aria-selected="false" tabindex="-1">Menu &amp; Margins</button>
+    <button class="tab" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" tabindex="-1">How to use</button>
+  </nav>
+
+  <!-- INGREDIENTS -->
+  <section class="panel" id="panel-ing" role="tabpanel" aria-labelledby="tab-ing">
+    <div class="panel-head">
+      <div>
+        <h2>Ingredients</h2>
+        <p>Ilagay ang presyo ng binili at kung ilang grams / ml / pcs ang laman. Automatic na kukuwentahin ang halaga kada gram, ml o pcs.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 id="ingFormTitle">Add an ingredient</h3>
+      <p class="hint">Halimbawa: Chicken thigh, &infin;220 per 1 kg.</p>
+      <form id="ingForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ingName">Ingredient name</label>
+            <input class="input" id="ingName" name="ingName" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Chicken thigh" required>
+          </div>
+          <div class="field">
+            <label for="ingPrice">Price per pack (&#8369;)</label>
+            <input class="input" id="ingPrice" name="ingPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="220" required>
+          </div>
+          <div class="field">
+            <label for="ingSize">Pack size</label>
+            <input class="input" id="ingSize" name="ingSize" type="number" min="0" step="any" inputmode="decimal" placeholder="1" required>
+          </div>
+          <div class="field">
+            <label for="ingUnit">Unit</label>
+            <select class="input" id="ingUnit" name="ingUnit">
+              <option value="kg">kg (kilo)</option>
+              <option value="g">g (grams)</option>
+              <option value="L">L (liters)</option>
+              <option value="ml">ml</option>
+              <option value="pc">pc (pcs)</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions-row" style="margin-top:12px">
+          <button class="btn" id="ingSubmit" type="submit">Add ingredient</button>
+          <button class="btn secondary" id="ingCancel" type="button" hidden>Cancel</button>
+        </div>
+        <p class="msg" id="ingMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Ingredient list</h3>
+      <p class="hint">Gamitin ang <strong>Edit</strong> kapag may bagong presyo o pack size &mdash; automatic na magbabago ang lahat ng dishes na gumagamit nito.</p>
+      <table class="stack" id="ingTable">
+        <caption class="sr-only">Ingredients with pack size and cost per unit</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ingredient</th>
+            <th scope="col" class="num">Pack price</th>
+            <th scope="col" class="num">Pack size</th>
+            <th scope="col" class="num">Cost per unit</th>
+            <th scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="ingRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DISHES -->
+  <section class="panel" id="panel-dish" role="tabpanel" aria-labelledby="tab-dish" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Dishes</h2>
+        <p>Buuin ang bawat dish mula sa ingredients at portions. Ibibigay ng tool ang cost per serving.</p>
+      </div>
+      <button class="btn" id="addDishBtn" type="button">+ Add dish</button>
+    </div>
+
+    <div id="dishListWrap">
+      <div class="dish-list" id="dishList"></div>
+    </div>
+
+    <div class="editor" id="dishEditor" hidden>
+      <h3 id="dishEditorTitle">New dish</h3>
+      <form id="dishForm" novalidate>
+        <div class="form-grid editor-grid">
+          <div class="field">
+            <label for="dishName">Dish name</label>
+            <input class="input" id="dishName" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Chicken Adobo">
+          </div>
+          <div class="field">
+            <label for="dishServings">Servings (yield)</label>
+            <input class="input" id="dishServings" type="number" min="1" step="1" inputmode="numeric" placeholder="4">
+          </div>
+          <div class="field">
+            <label for="dishPrice">Menu price per serving (&#8369;)</label>
+            <input class="input" id="dishPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="95">
+          </div>
+        </div>
+
+        <div class="lines">
+          <h4>Recipe &mdash; amounts for one batch</h4>
+          <div id="edLines"></div>
+          <button class="btn secondary small" id="addLineBtn" type="button">+ Add ingredient line</button>
+        </div>
+
+        <div class="ed-totals" aria-live="polite">
+          <span>Batch cost: <strong id="edBatch">&mdash;</strong></span>
+          <span>Cost per serving: <strong id="edPerServing">&mdash;</strong></span>
+        </div>
+        <p class="msg" id="dishMsg" role="status" aria-live="polite"></p>
+        <div class="editor-foot">
+          <button class="btn" id="saveDishBtn" type="submit">Save dish</button>
+          <button class="btn secondary" id="cancelDishBtn" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="panel" id="panel-menu" role="tabpanel" aria-labelledby="tab-menu" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Menu &amp; margins</h2>
+        <p>Ihambing ang menu price sa cost per serving. Itakda ang target margin at makikita ang suggested price ng bawat dish.</p>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="label">Dishes</div>
+        <div class="value" id="tileDishes">0</div>
+      </div>
+      <div class="tile" id="tileBelowWrap">
+        <div class="label">Below target</div>
+        <div class="value" id="tileBelow">0</div>
+      </div>
+      <div class="tile">
+        <div class="label">Average margin</div>
+        <div class="value" id="tileAvg">0%</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="target-row">
+        <div class="field">
+          <label for="targetMargin">Target margin (%)</label>
+          <input class="input" id="targetMargin" type="number" min="1" max="99" step="1" inputmode="numeric" value="60">
+        </div>
+        <button class="btn secondary" id="printBtn" type="button">Print price list</button>
+        <button class="btn secondary" id="resetBtn" type="button">Reset to sample data</button>
+      </div>
+      <p class="hint" style="margin-top:10px">Target margin = bahagi ng presyo na natitira pagkatapos ng cost ng ingredients. Halimbawa: 60% target margin = ang food cost ay 40% ng presyo. (Hindi pa kasama ang gas, upa, sahod at iba pang gastos &mdash; dagdagan ang margin kung kailangan.)</p>
+      <p class="msg" id="menuMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="card">
+      <h3>Menu check</h3>
+      <p class="hint">Suggested price = cost per serving &divide; (1 &minus; target margin), rounded up to the next peso. Update lang ang menu price sa Dishes tab kapag may bagong presyo.</p>
+      <table class="stack" id="menuTable">
+        <caption class="sr-only">Dishes with cost per serving, margin and suggested price</caption>
+        <thead>
+          <tr>
+            <th scope="col">Dish</th>
+            <th scope="col" class="num">Menu price</th>
+            <th scope="col" class="num">Cost / serving</th>
+            <th scope="col" class="num">Margin</th>
+            <th scope="col" class="num">Suggested price</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="menuRows"></tbody>
+      </table>
+    </div>
+
+    <div class="card whatif">
+      <h3>Price-change check</h3>
+      <p class="hint">Kung tumaas (o bumaba) ang presyo ng isang ingredient, ilagay lang dito ang bagong presyo para makita kung aling dishes ang apektado. Hindi nito binabago ang naka-save na presyo.</p>
+      <div class="form-grid" style="grid-template-columns:1.5fr 1fr">
+        <div class="field">
+          <label for="wiIng">Ingredient</label>
+          <select class="input" id="wiIng"></select>
+        </div>
+        <div class="field">
+          <label for="wiPrice">New price per pack (&#8369;)</label>
+          <input class="input" id="wiPrice" type="number" min="0" step="any" inputmode="decimal">
+        </div>
+      </div>
+      <div class="whatif-out" id="wiOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>How to use</h2>
+        <p>Three steps lang. Ang data ay naka-save sa browser na ito (hindi kailangan ng internet o account).</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>1. Ingredients</h3>
+      <p class="hint" style="margin-bottom:0">Ilagay ang mga binibili ninyo: presyo, pack size at unit (hal. Chicken thigh, &#8369;220, 1 kg). Kapag may bagong presyo sa palengke, i-edit lang &mdash; automatic na mag-a-update ang lahat ng dishes.</p>
+    </div>
+    <div class="card">
+      <h3>2. Dishes</h3>
+      <p class="hint" style="margin-bottom:0">Gumawa ng dish, ilagay kung ilang servings ang isang batch, ang menu price per serving, at ang dami ng bawat ingredient sa isang batch (grams / ml / pcs). Lalabas agad ang batch cost at cost per serving.</p>
+    </div>
+    <div class="card">
+      <h3>3. Menu &amp; margins</h3>
+      <p class="hint" style="margin-bottom:0">Itakda ang target margin. Makikita ang margin ng bawat dish at ang suggested price. Ang <strong>Price-change check</strong> ay para sa "ano kung tumaas ang manok?" scenarios. Pwede ring i-print o i-save as PDF ang price list.</p>
+    </div>
+    <div class="card">
+      <h3>Good to know</h3>
+      <p class="hint" style="margin-bottom:0">Ang tool na ito ay para sa ingredients cost lang. Hindi kasama ang gas, kuryente, upa, sahod, packaging at iba pang gastos &mdash; kaya kung gusto ninyo ng mas ligtas na margin, itaas ang target (hal. 65&ndash;70%). Ang data ay nasa browser na ito lang; hindi nagsi-sync sa ibang device. Sample data lang ang nasa demo na ito.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Demo prepared for The district9 Resto Cafe &mdash; not an official site.</strong> Sample ingredients and dishes only.</p>
+  <p>Built by Gerald Diras &middot; <a href="https://gdiras09-wq.github.io/portfolio/">gdiras09-wq.github.io/portfolio/</a></p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'recipe-costing-v1';
+  var UNITS = {
+    g:  { base: 'g',  f: 1 },
+    kg: { base: 'g',  f: 1000 },
+    ml: { base: 'ml', f: 1 },
+    L:  { base: 'ml', f: 1000 },
+    pc: { base: 'pc', f: 1 }
+  };
+
+  var SAMPLE = {
+    targetMargin: 60,
+    ingredients: [
+      { id: 'i1',  name: 'Chicken thigh (boneless)', price: 220, packSize: 1, unit: 'kg' },
+      { id: 'i2',  name: 'Pork kasim',               price: 280, packSize: 1, unit: 'kg' },
+      { id: 'i3',  name: 'Soy sauce',                price: 42,  packSize: 500, unit: 'ml' },
+      { id: 'i4',  name: 'Cane vinegar',             price: 38,  packSize: 1, unit: 'L' },
+      { id: 'i5',  name: 'Garlic',                   price: 90,  packSize: 250, unit: 'g' },
+      { id: 'i6',  name: 'Cooking oil',               price: 80,  packSize: 1, unit: 'L' },
+      { id: 'i7',  name: 'White sugar',              price: 85,  packSize: 1, unit: 'kg' },
+      { id: 'i8',  name: 'Onion',                    price: 120, packSize: 1, unit: 'kg' },
+      { id: 'i9',  name: 'Egg',                      price: 9,   packSize: 1, unit: 'pc' },
+      { id: 'i10', name: 'Sinigang mix',             price: 12,  packSize: 1, unit: 'pc' },
+      { id: 'i11', name: 'Pancit noodles (miki)',    price: 35,  packSize: 500, unit: 'g' },
+      { id: 'i12', name: 'White rice (raw)',         price: 55,  packSize: 1, unit: 'kg' }
+    ],
+    dishes: [
+      { id: 'd1', name: 'Chicken Adobo',     servings: 4, price: 95,  lines: [ { ingredientId: 'i1', qty: 800 }, { ingredientId: 'i3', qty: 60 }, { ingredientId: 'i4', qty: 60 }, { ingredientId: 'i5', qty: 15 }, { ingredientId: 'i6', qty: 20 }, { ingredientId: 'i7', qty: 10 } ] },
+      { id: 'd2', name: 'Pork Adobo',        servings: 4, price: 120, lines: [ { ingredientId: 'i2', qty: 800 }, { ingredientId: 'i3', qty: 50 }, { ingredientId: 'i4', qty: 50 }, { ingredientId: 'i5', qty: 15 }, { ingredientId: 'i6', qty: 20 }, { ingredientId: 'i7', qty: 10 } ] },
+      { id: 'd3', name: 'Pork Sinigang',     servings: 4, price: 110, lines: [ { ingredientId: 'i2', qty: 600 }, { ingredientId: 'i8', qty: 50 }, { ingredientId: 'i5', qty: 10 }, { ingredientId: 'i10', qty: 1 }, { ingredientId: 'i6', qty: 10 } ] },
+      { id: 'd4', name: 'Pork BBQ',          servings: 4, price: 85,  lines: [ { ingredientId: 'i2', qty: 500 }, { ingredientId: 'i3', qty: 40 }, { ingredientId: 'i7', qty: 20 }, { ingredientId: 'i5', qty: 10 }, { ingredientId: 'i6', qty: 15 } ] },
+      { id: 'd5', name: 'Garlic Fried Rice', servings: 4, price: 35,  lines: [ { ingredientId: 'i12', qty: 400 }, { ingredientId: 'i9', qty: 2 }, { ingredientId: 'i5', qty: 20 }, { ingredientId: 'i6', qty: 30 } ] },
+      { id: 'd6', name: 'Pancit Bihon',      servings: 6, price: 60,  lines: [ { ingredientId: 'i11', qty: 300 }, { ingredientId: 'i1', qty: 150 }, { ingredientId: 'i3', qty: 30 }, { ingredientId: 'i5', qty: 10 }, { ingredientId: 'i8', qty: 30 }, { ingredientId: 'i6', qty: 20 } ] }
+    ]
+  };
+
+  /* ---------- helpers ---------- */
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function uid(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  var nf2 = new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function peso(n) {
+    if (!isFinite(n)) return '\u2014';
+    return '\u20b1' + nf2.format(n);
+  }
+  function unitCost(n) {
+    if (!isFinite(n)) return '\u2014';
+    var d = n < 0.01 ? 4 : n < 1 ? 3 : 2;
+    return '\u20b1' + n.toFixed(d);
+  }
+  function pct(n) { return isFinite(n) ? n.toFixed(1) + '%' : '\u2014'; }
+  function msg(el, text, type) {
+    el.textContent = text || '';
+    el.className = 'msg' + (type ? ' ' + type : '');
+  }
+  function num(v) {
+    if (v === '' || v === null || v === undefined) return NaN;
+    return Number(v);
+  }
+
+  /* ---------- state ---------- */
+  function isValidState(s) {
+    return s && Array.isArray(s.ingredients) && Array.isArray(s.dishes) &&
+      typeof s.targetMargin === 'number' && s.targetMargin > 0 && s.targetMargin < 100;
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (isValidState(s)) return s;
+      }
+    } catch (e) { /* ignore corrupt storage */ }
+    return clone(SAMPLE);
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage full or blocked */ }
+  }
+  var state = loadState();
+
+  /* ---------- calculations ---------- */
+  function factor(unit) { return (UNITS[unit] || UNITS.pc).f; }
+  function baseLabel(unit) { return (UNITS[unit] || UNITS.pc).base; }
+  function costPerBase(ing) { return ing.price / (ing.packSize * factor(ing.unit)); }
+  function findIng(id) {
+    for (var i = 0; i < state.ingredients.length; i++) if (state.ingredients[i].id === id) return state.ingredients[i];
+    return null;
+  }
+  function findDish(id) {
+    for (var i = 0; i < state.dishes.length; i++) if (state.dishes[i].id === id) return state.dishes[i];
+    return null;
+  }
+  function batchCost(lines, getIng) {
+    var total = 0;
+    for (var i = 0; i < lines.length; i++) {
+      var ing = getIng(lines[i].ingredientId);
+      if (ing && isFinite(lines[i].qty) && lines[i].qty > 0 && ing.packSize > 0) {
+        total += lines[i].qty * costPerBase(ing);
+      }
+    }
+    return total;
+  }
+  function dishCostFor(dish, getIng) {
+    if (!dish.servings || dish.servings <= 0) return NaN;
+    return batchCost(dish.lines, getIng) / dish.servings;
+  }
+  function marginOf(price, cost) {
+    if (!(price > 0) || !isFinite(cost)) return NaN;
+    return (price - cost) / price * 100;
+  }
+  function suggestedPrice(cost, target) {
+    if (!isFinite(cost) || !(target > 0 && target < 100)) return NaN;
+    return Math.ceil(cost / (1 - target / 100));
+  }
+  function statusFor(margin, target) {
+    if (!isFinite(margin)) return { cls: 'warn', text: 'No price' };
+    if (margin < 0) return { cls: 'bad', text: 'Selling below cost' };
+    if (margin + 1e-9 < target) return { cls: 'warn', text: 'Below target' };
+    return { cls: 'ok', text: 'OK' };
+  }
+
+  /* ---------- inline confirm (two clicks) ---------- */
+  var armed = { key: null, timer: null };
+  function armOrRun(btn, key, confirmText, run) {
+    if (armed.key === key) {
+      clearTimeout(armed.timer);
+      armed.key = null;
+      run();
+      return;
+    }
+    if (armed.timer) clearTimeout(armed.timer);
+    armed.key = key;
+    var old = btn.textContent;
+    btn.textContent = confirmText;
+    btn.classList.add('danger-armed');
+    armed.timer = setTimeout(function () {
+      armed.key = null;
+      if (btn.isConnected) {
+        btn.textContent = old;
+        btn.classList.remove('danger-armed');
+      }
+    }, 3000);
+  }
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function activateTab(id, focus) {
+    tabs.forEach(function (t) {
+      var on = t.id === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = $(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+      if (on && focus) t.focus();
+    });
+  }
+  tabs.forEach(function (t, idx) {
+    t.addEventListener('click', function () { activateTab(t.id); });
+    t.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); activateTab(next.id, true); }
+    });
+  });
+
+  /* ---------- INGREDIENTS ---------- */
+  var ingForm = $('ingForm'), ingName = $('ingName'), ingPrice = $('ingPrice'), ingSize = $('ingSize'),
+      ingUnit = $('ingUnit'), ingMsg = $('ingMsg'), ingSubmit = $('ingSubmit'), ingCancel = $('ingCancel'),
+      ingRows = $('ingRows'), cntIng = $('cntIng');
+  var editingIng = null;
+
+  function resetIngForm() {
+    editingIng = null;
+    ingForm.reset();
+    ingUnit.value = 'kg';
+    ingSubmit.textContent = 'Add ingredient';
+    ingCancel.hidden = true;
+    $('ingFormTitle').textContent = 'Add an ingredient';
+  }
+
+  function renderIngredients() {
+    cntIng.textContent = state.ingredients.length;
+    if (!state.ingredients.length) {
+      ingRows.innerHTML = '<tr><td colspan="5" class="empty">Wala pang ingredients. Add the first one above.</td></tr>';
+      return;
+    }
+    ingRows.innerHTML = state.ingredients.map(function (i) {
+      var c = costPerBase(i);
+      return '<tr>' +
+        '<td data-label="Ingredient"><span class="ing-name">' + esc(i.name) + '</span></td>' +
+        '<td class="num" data-label="Pack price">' + peso(i.price) + '</td>' +
+        '<td class="num" data-label="Pack size">' + i.packSize + ' ' + esc(i.unit) + '</td>' +
+        '<td class="num" data-label="Cost per unit">' + unitCost(c) + ' / ' + baseLabel(i.unit) + '</td>' +
+        '<td class="actions">' +
+          '<button class="btn secondary small" type="button" data-act="edit-ing" data-id="' + i.id + '">Edit</button> ' +
+          '<button class="btn secondary small" type="button" data-act="del-ing" data-id="' + i.id + '" aria-label="Delete ' + esc(i.name) + '">Delete</button>' +
+        '</td></tr>';
+    }).join('');
+  }
+
+  ingForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = ingName.value.trim();
+    var price = num(ingPrice.value), size = num(ingSize.value), unit = ingUnit.value;
+    if (!name) { msg(ingMsg, 'Enter the ingredient name.', 'err'); ingName.focus(); return; }
+    if (!(price > 0)) { msg(ingMsg, 'Enter a price greater than 0.', 'err'); ingPrice.focus(); return; }
+    if (!(size > 0)) { msg(ingMsg, 'Enter a pack size greater than 0.', 'err'); ingSize.focus(); return; }
+    if (!UNITS[unit]) { msg(ingMsg, 'Choose a unit.', 'err'); ingUnit.focus(); return; }
+    var dup = state.ingredients.filter(function (i) {
+      return i.name.toLowerCase() === name.toLowerCase() && i.id !== editingIng;
+    })[0];
+    if (dup) { msg(ingMsg, 'An ingredient with this name already exists. Edit that one instead.', 'err'); ingName.focus(); return; }
+
+    if (editingIng) {
+      var cur = findIng(editingIng);
+      if (cur) { cur.name = name; cur.price = price; cur.packSize = size; cur.unit = unit; }
+      save(); resetIngForm();
+      msg(ingMsg, 'Ingredient updated. Lahat ng dishes na gumagamit nito ay automatic na nagbago.', 'ok');
+    } else {
+      state.ingredients.push({ id: uid('i'), name: name, price: price, packSize: size, unit: unit });
+      save(); resetIngForm();
+      msg(ingMsg, 'Ingredient added.', 'ok');
+    }
+    refreshAll();
+  });
+
+  ingCancel.addEventListener('click', function () { resetIngForm(); msg(ingMsg, '', ''); });
+
+  ingRows.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    if (btn.getAttribute('data-act') === 'edit-ing') {
+      var i = findIng(id);
+      if (!i) return;
+      editingIng = id;
+      ingName.value = i.name; ingPrice.value = i.price; ingSize.value = i.packSize; ingUnit.value = i.unit;
+      ingSubmit.textContent = 'Save changes';
+      ingCancel.hidden = false;
+      $('ingFormTitle').textContent = 'Edit ingredient';
+      msg(ingMsg, '', '');
+      ingName.focus();
+    } else if (btn.getAttribute('data-act') === 'del-ing') {
+      armOrRun(btn, 'ing:' + id, 'Sure?', function () {
+        var used = state.dishes.filter(function (d) {
+          return d.lines.some(function (l) { return l.ingredientId === id; });
+        });
+        if (used.length) {
+          msg(ingMsg, 'Cannot delete \u2014 used in: ' + used.map(function (d) { return d.name; }).join(', ') + '. Remove it from those dishes first.', 'err');
+          renderIngredients();
+          return;
+        }
+        state.ingredients = state.ingredients.filter(function (x) { return x.id !== id; });
+        if (editingIng === id) resetIngForm();
+        save(); refreshAll();
+        msg(ingMsg, 'Ingredient removed.', 'ok');
+      });
+    }
+  });
+
+  /* ---------- DISHES ---------- */
+  var dishList = $('dishList'), dishListWrap = $('dishListWrap'), dishEditor = $('dishEditor'),
+      dishForm = $('dishForm'), dishName = $('dishName'), dishServings = $('dishServings'), dishPrice = $('dishPrice'),
+      edLines = $('edLines'), addLineBtn = $('addLineBtn'), edBatch = $('edBatch'), edPerServing = $('edPerServing'),
+      dishMsg = $('dishMsg'), addDishBtn = $('addDishBtn'), cancelDishBtn = $('cancelDishBtn'),
+      dishEditorTitle = $('dishEditorTitle'), cntDish = $('cntDish');
+  var editingDish = null; // 'new' or dish id
+
+  function renderDishes() {
+    cntDish.textContent = state.dishes.length;
+    if (!state.dishes.length) {
+      dishList.innerHTML = '<div class="empty">Wala pang dishes. Click <strong>+ Add dish</strong> to start.</div>';
+      return;
+    }
+    dishList.innerHTML = state.dishes.map(function (d) {
+      var cost = dishCostFor(d, findIng);
+      var m = marginOf(d.price, cost);
+      var st = statusFor(m, state.targetMargin);
+      return '<article class="dish-card">' +
+        '<div class="top"><div><h3>' + esc(d.name) + '</h3>' +
+          '<p class="dish-meta">' + d.servings + (d.servings === 1 ? ' serving' : ' servings') + ' per batch &middot; ' + peso(d.price) + ' per serving</p></div>' +
+          '<span class="badge ' + st.cls + '">' + st.text + '</span></div>' +
+        '<div class="dish-stats">' +
+          '<span>Cost/serving: <strong>' + peso(cost) + '</strong></span>' +
+          '<span>Margin: <strong>' + pct(m) + '</strong></span>' +
+          '<span>Suggested: <strong>' + peso(suggestedPrice(cost, state.targetMargin)) + '</strong></span>' +
+        '</div>' +
+        '<div class="actions-row">' +
+          '<button class="btn secondary small" type="button" data-act="edit-dish" data-id="' + d.id + '">Edit</button>' +
+          '<button class="btn secondary small" type="button" data-act="del-dish" data-id="' + d.id + '" aria-label="Delete ' + esc(d.name) + '">Delete</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function ingOptions(selectedId) {
+    return state.ingredients.map(function (i) {
+      return '<option value="' + i.id + '"' + (i.id === selectedId ? ' selected' : '') + '>' +
+        esc(i.name) + ' (' + peso(i.price) + ' / ' + i.packSize + ' ' + esc(i.unit) + ')</option>';
+    }).join('');
+  }
+
+  function renderEditorLines(lines) {
+    if (!state.ingredients.length) {
+      edLines.innerHTML = '<p class="empty">Wala pang ingredients. Add ingredients first sa Ingredients tab.</p>';
+      addLineBtn.disabled = true;
+      return;
+    }
+    addLineBtn.disabled = false;
+    edLines.innerHTML = lines.map(function (l, idx) {
+      var sel = l.ingredientId && findIng(l.ingredientId) ? l.ingredientId : state.ingredients[0].id;
+      var ing = findIng(sel);
+      var unit = ing ? baseLabel(ing.unit) : 'g';
+      var qv = l.qtyRaw !== undefined ? l.qtyRaw : l.qty;
+      if (qv === undefined || qv === null) qv = '';
+      return '<div class="line-row" data-idx="' + idx + '">' +
+        '<label class="sr-only" for="line-ing-' + idx + '">Ingredient for line ' + (idx + 1) + '</label>' +
+        '<select class="input line-ing" id="line-ing-' + idx + '">' + ingOptions(sel) + '</select>' +
+        '<div class="qty-wrap">' +
+          '<label class="sr-only" for="line-qty-' + idx + '">Amount in ' + unit + ' for line ' + (idx + 1) + '</label>' +
+          '<input class="input line-qty" id="line-qty-' + idx + '" type="number" min="0" step="any" inputmode="decimal" value="' + esc(qv) + '" placeholder="0">' +
+          '<span class="line-unit" aria-hidden="true">' + unit + '</span>' +
+        '</div>' +
+        '<button class="icon-btn line-remove" type="button" aria-label="Remove line ' + (idx + 1) + '">&times;</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function editorLinesFromDom() {
+    return Array.prototype.slice.call(edLines.querySelectorAll('.line-row')).map(function (row) {
+      return {
+        ingredientId: row.querySelector('.line-ing').value,
+        qtyRaw: row.querySelector('.line-qty').value
+      };
+    });
+  }
+
+  function updateEditorTotals() {
+    var lines = editorLinesFromDom();
+    var getIng = function (id) {
+      var ing = findIng(id);
+      return ing ? { id: ing.id, price: ing.price, packSize: ing.packSize, unit: ing.unit } : null;
+    };
+    var parsed = lines.map(function (l) { return { ingredientId: l.ingredientId, qty: num(l.qtyRaw) }; });
+    var batch = batchCost(parsed, getIng);
+    var servings = num(dishServings.value);
+    edBatch.textContent = peso(batch);
+    edPerServing.textContent = (servings >= 1 ? peso(batch / servings) : '\u2014');
+  }
+
+  function openDishEditor(dish) {
+    if (!state.ingredients.length) {
+      msg(dishMsg, 'Add at least one ingredient first (Ingredients tab).', 'err');
+      return;
+    }
+    editingDish = dish ? dish.id : 'new';
+    dishListWrap.hidden = true;
+    addDishBtn.hidden = true;
+    dishEditor.hidden = false;
+    dishEditorTitle.textContent = dish ? 'Edit dish' : 'New dish';
+    dishName.value = dish ? dish.name : '';
+    dishServings.value = dish ? dish.servings : '';
+    dishPrice.value = dish ? dish.price : '';
+    msg(dishMsg, '', '');
+    var lines;
+    if (dish) {
+      lines = dish.lines.map(function (l) { return { ingredientId: l.ingredientId, qty: l.qty }; });
+    } else {
+      lines = [{ ingredientId: state.ingredients[0].id, qty: '' }];
+    }
+    renderEditorLines(lines);
+    updateEditorTotals();
+    dishName.focus();
+  }
+
+  function closeDishEditor() {
+    editingDish = null;
+    dishEditor.hidden = true;
+    dishListWrap.hidden = false;
+    addDishBtn.hidden = false;
+    msg(dishMsg, '', '');
+    renderDishes();
+  }
+
+  addDishBtn.addEventListener('click', function () { openDishEditor(null); });
+  cancelDishBtn.addEventListener('click', function () { closeDishEditor(); });
+
+  addLineBtn.addEventListener('click', function () {
+    var lines = editorLinesFromDom();
+    lines.push({ ingredientId: state.ingredients[0].id, qtyRaw: '' });
+    renderEditorLines(lines);
+    updateEditorTotals();
+    var qtyInputs = edLines.querySelectorAll('.line-qty');
+    if (qtyInputs.length) qtyInputs[qtyInputs.length - 1].focus();
+  });
+
+  edLines.addEventListener('input', function (e) {
+    if (e.target.classList.contains('line-qty')) updateEditorTotals();
+  });
+  edLines.addEventListener('change', function (e) {
+    if (e.target.classList.contains('line-ing')) {
+      var row = e.target.closest('.line-row');
+      var ing = findIng(e.target.value);
+      var unitEl = row.querySelector('.line-unit');
+      if (unitEl && ing) {
+        var label = baseLabel(ing.unit);
+        unitEl.textContent = label;
+        var qtyInput = row.querySelector('.line-qty');
+        qtyInput.setAttribute('aria-label', 'Amount in ' + label + ' for line ' + (Number(row.getAttribute('data-idx')) + 1));
+        row.querySelector('label[for^="line-qty-"]').textContent = 'Amount in ' + label + ' for line ' + (Number(row.getAttribute('data-idx')) + 1);
+      }
+      updateEditorTotals();
+    }
+  });
+  edLines.addEventListener('click', function (e) {
+    var btn = e.target.closest('.line-remove');
+    if (!btn) return;
+    var lines = editorLinesFromDom();
+    var row = btn.closest('.line-row');
+    var idx = Number(row.getAttribute('data-idx'));
+    lines.splice(idx, 1);
+    renderEditorLines(lines);
+    updateEditorTotals();
+  });
+
+  dishServings.addEventListener('input', updateEditorTotals);
+
+  dishForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = dishName.value.trim();
+    var servings = num(dishServings.value);
+    var price = num(dishPrice.value);
+    if (!name) { msg(dishMsg, 'Enter the dish name.', 'err'); dishName.focus(); return; }
+    if (!(servings >= 1) || Math.floor(servings) !== servings) { msg(dishMsg, 'Servings must be a whole number, 1 or more.', 'err'); dishServings.focus(); return; }
+    if (!(price > 0)) { msg(dishMsg, 'Enter a menu price greater than 0.', 'err'); dishPrice.focus(); return; }
+    var rows = Array.prototype.slice.call(edLines.querySelectorAll('.line-row'));
+    if (!rows.length) { msg(dishMsg, 'Add at least one ingredient line.', 'err'); return; }
+    var lines = [], seen = {};
+    for (var i = 0; i < rows.length; i++) {
+      var ingId = rows[i].querySelector('.line-ing').value;
+      var q = num(rows[i].querySelector('.line-qty').value);
+      var ing = findIng(ingId);
+      if (!ing) { msg(dishMsg, 'Line ' + (i + 1) + ': choose an ingredient.', 'err'); return; }
+      if (!(q > 0)) { msg(dishMsg, 'Line ' + (i + 1) + ' (' + ing.name + '): enter an amount greater than 0.', 'err'); rows[i].querySelector('.line-qty').focus(); return; }
+      if (seen[ingId]) { msg(dishMsg, 'Duplicate ingredient: ' + ing.name + '. Combine it into one line.', 'err'); return; }
+      seen[ingId] = true;
+      lines.push({ ingredientId: ingId, qty: q });
+    }
+    if (editingDish === 'new') {
+      state.dishes.push({ id: uid('d'), name: name, servings: servings, price: price, lines: lines });
+    } else {
+      var cur = findDish(editingDish);
+      if (cur) { cur.name = name; cur.servings = servings; cur.price = price; cur.lines = lines; }
+    }
+    save();
+    closeDishEditor();
+    refreshAll();
+    var okText = 'Dish saved. Tingnan sa Menu & Margins tab ang margin at suggested price.';
+    // message area belongs to the hidden editor; show it on the list via live region on ingredients? keep simple: store for menu tab
+    msg($('menuMsg'), okText, 'ok');
+  });
+
+  dishList.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    if (btn.getAttribute('data-act') === 'edit-dish') {
+      openDishEditor(findDish(id));
+    } else if (btn.getAttribute('data-act') === 'del-dish') {
+      armOrRun(btn, 'dish:' + id, 'Sure?', function () {
+        state.dishes = state.dishes.filter(function (d) { return d.id !== id; });
+        save(); refreshAll();
+        msg($('menuMsg'), 'Dish removed.', 'ok');
+      });
+    }
+  });
+
+  /* ---------- MENU & MARGINS ---------- */
+  var menuRows = $('menuRows'), targetInput = $('targetMargin'), menuMsg = $('menuMsg'),
+      tileDishes = $('tileDishes'), tileBelow = $('tileBelow'), tileAvg = $('tileAvg'),
+      tileBelowWrap = $('tileBelowWrap'), resetBtn = $('resetBtn'), printBtn = $('printBtn');
+
+  function renderMenu() {
+    var target = state.targetMargin;
+    tileDishes.textContent = state.dishes.length;
+    var below = 0, sum = 0, counted = 0;
+
+    if (!state.dishes.length) {
+      menuRows.innerHTML = '<tr><td colspan="6" class="empty">Wala pang dishes. Add dishes first.</td></tr>';
+    } else {
+      menuRows.innerHTML = state.dishes.map(function (d) {
+        var cost = dishCostFor(d, findIng);
+        var m = marginOf(d.price, cost);
+        var st = statusFor(m, target);
+        var sug = suggestedPrice(cost, target);
+        if (isFinite(m)) { sum += m; counted++; }
+        if (st.cls !== 'ok' && isFinite(m)) below++;
+        return '<tr>' +
+          '<td data-label="Dish"><span class="ing-name">' + esc(d.name) + '</span><span class="subline">' + d.servings + (d.servings === 1 ? ' serving' : ' servings') + ' per batch</span></td>' +
+          '<td class="num" data-label="Menu price">' + peso(d.price) + '</td>' +
+          '<td class="num" data-label="Cost / serving">' + peso(cost) + '</td>' +
+          '<td class="num" data-label="Margin">' + pct(m) + '</td>' +
+          '<td class="num" data-label="Suggested price">' + peso(sug) + '</td>' +
+          '<td data-label="Status"><span class="badge ' + st.cls + '">' + st.text + '</span></td>' +
+        '</tr>';
+      }).join('');
+    }
+    tileBelow.textContent = below;
+    tileBelowWrap.className = 'tile' + (below > 0 ? ' bad' : '');
+    tileAvg.textContent = counted ? (sum / counted).toFixed(1) + '%' : '\u2014';
+    targetInput.value = target;
+  }
+
+  targetInput.addEventListener('input', function () {
+    var v = num(targetInput.value);
+    if (!(v > 0 && v < 100)) {
+      msg(menuMsg, 'Target margin must be between 1 and 99.', 'err');
+      return;
+    }
+    state.targetMargin = v;
+    msg(menuMsg, '', '');
+    save();
+    renderMenu();
+    renderDishes();
+    renderWhatIf();
+  });
+
+  resetBtn.addEventListener('click', function () {
+    armOrRun(resetBtn, 'reset', 'Click again to reset', function () {
+      resetBtn.textContent = 'Reset to sample data';
+      state = clone(SAMPLE);
+      save();
+      resetIngForm();
+      closeDishEditor();
+      refreshAll();
+      msg(menuMsg, 'Sample data loaded.', 'ok');
+    });
+  });
+
+  printBtn.addEventListener('click', function () { window.print(); });
+
+  /* ---------- WHAT-IF ---------- */
+  var wiIng = $('wiIng'), wiPrice = $('wiPrice'), wiOut = $('wiOut');
+
+  function syncWhatIfSelect() {
+    var prev = wiIng.value;
+    if (state.ingredients.length) {
+      wiIng.innerHTML = state.ingredients.map(function (i) {
+        return '<option value="' + i.id + '">' + esc(i.name) + ' (' + peso(i.price) + ' / ' + i.packSize + ' ' + esc(i.unit) + ')</option>';
+      }).join('');
+      wiIng.disabled = false;
+      if (prev && findIng(prev)) wiIng.value = prev;
+      else wiIng.value = state.ingredients[0].id;
+      var cur = findIng(wiIng.value);
+      wiPrice.value = cur ? cur.price : '';
+    } else {
+      wiIng.innerHTML = '';
+      wiIng.disabled = true;
+      wiPrice.value = '';
+    }
+    renderWhatIf();
+  }
+
+  function renderWhatIf() {
+    var ing = findIng(wiIng.value);
+    if (!ing) {
+      wiOut.innerHTML = '<p class="whatif-note">Add an ingredient first para magamit ito.</p>';
+      return;
+    }
+    var p = num(wiPrice.value);
+    if (!(p > 0)) {
+      wiOut.innerHTML = '<p class="whatif-note">Enter a new price greater than 0.</p>';
+      return;
+    }
+    var oldBase = costPerBase(ing);
+    var newBase = p / (ing.packSize * factor(ing.unit));
+    var diffPct = (p - ing.price) / ing.price * 100;
+    var dir = diffPct > 0.0001 ? 'tumaas' : diffPct < -0.0001 ? 'bumaba' : 'walang pagbabago';
+    var head = '<p class="whatif-note" style="margin-bottom:10px">Kung ang <strong>' + esc(ing.name) + '</strong> ay mula ' +
+      peso(ing.price) + ' ' + dir + ' sa <strong>' + peso(p) + '</strong> (' + (diffPct >= 0 ? '+' : '') + diffPct.toFixed(1) + '%):</p>';
+
+    var affected = state.dishes.filter(function (d) {
+      return d.lines.some(function (l) { return l.ingredientId === ing.id; });
+    });
+    if (!affected.length) {
+      wiOut.innerHTML = head + '<p class="whatif-note">Walang dish na gumagamit ng ingredient na ito.</p>';
+      return;
+    }
+    var target = state.targetMargin;
+    var rows = affected.map(function (d) {
+      var nowCost = dishCostFor(d, findIng);
+      var line = d.lines.filter(function (l) { return l.ingredientId === ing.id; })[0];
+      var newCost = nowCost + (line.qty * (newBase - oldBase)) / d.servings;
+      var m = marginOf(d.price, newCost);
+      var st = statusFor(m, target);
+      return '<tr>' +
+        '<td data-label="Dish"><span class="ing-name">' + esc(d.name) + '</span></td>' +
+        '<td class="num" data-label="Cost now">' + peso(nowCost) + '</td>' +
+        '<td class="num" data-label="New cost">' + peso(newCost) + '</td>' +
+        '<td class="num" data-label="New margin">' + pct(m) + '</td>' +
+        '<td class="num" data-label="Suggested price">' + peso(suggestedPrice(newCost, target)) + '</td>' +
+        '<td data-label="Status"><span class="badge ' + st.cls + '">' + st.text + '</span></td>' +
+      '</tr>';
+    }).join('');
+    wiOut.innerHTML = head +
+      '<table class="stack"><caption class="sr-only">Affected dishes if ' + esc(ing.name) + ' price changes</caption>' +
+      '<thead><tr><th scope="col">Dish</th><th scope="col" class="num">Cost now</th><th scope="col" class="num">New cost</th><th scope="col" class="num">New margin</th><th scope="col" class="num">Suggested price</th><th scope="col">Status</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table>';
+  }
+
+  wiIng.addEventListener('change', function () {
+    var ing = findIng(wiIng.value);
+    if (ing) wiPrice.value = ing.price;
+    renderWhatIf();
+  });
+  wiPrice.addEventListener('input', renderWhatIf);
+
+  /* ---------- refresh ---------- */
+  function refreshAll() {
+    renderIngredients();
+    renderDishes();
+    renderMenu();
+    syncWhatIfSelect();
+  }
+
+  /* ---------- init ---------- */
+  resetIngForm();
+  refreshAll();
+  targetInput.value = state.targetMargin;
+  activateTab('tab-ing');
+})();
+</script>
+</body>
+</html>
